@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>每日打卡 - 登录</title>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-green: #E8F5E9;
+            --active-green: #66BB6A;
+            --sky-blue: #4FC3F7;
+            --milk-white: #FAF9F6;
+            --text-dark: #2C3E50;
+            --text-muted: #8E8E93;
+            --wechat-green: #07C160;
+            --card-radius: 20px;
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(135deg, #E8F5E9 0%, #E1F5FE 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* 模拟手机容器 */
+        .phone-container {
+            width: 100%;
+            max-width: 414px;
+            height: 100vh;
+            max-height: 896px;
+            background: linear-gradient(135deg, #E8F5E9 0%, #E1F5FE 100%);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 40px 30px;
+        }
+
+        @media (min-width: 415px) {
+            .phone-container {
+                border-radius: 40px;
+                border: 8px solid #222;
+                box-shadow: 0 0 30px rgba(0,0,0,0.05);
+            }
+        }
+
+        /* Toast提示 */
+        .toast {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        /* 品牌区域 */
+        .login-brand {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .login-logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--active-green), var(--sky-blue));
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px auto;
+            box-shadow: 0 10px 30px rgba(102,187,106,0.2);
+        }
+
+        .login-logo i {
+            font-size: 40px;
+            color: white;
+        }
+
+        .login-title {
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .login-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* 测试账号提示 */
+        .test-account-tip {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            background: rgba(255,255,255,0.8);
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .test-account-tip code {
+            background: var(--primary-green);
+            color: var(--active-green);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+
+        /* 登录表单 */
+        .login-form {
+            background: white;
+            border-radius: var(--card-radius);
+            padding: 30px 24px;
+            box-shadow: 0 8px 24px rgba(142, 142, 147, 0.06);
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            font-size: 14px;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            display: block;
+            font-weight: 500;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #E5E5EA;
+            border-radius: 12px;
+            font-size: 15px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            border-color: var(--active-green);
+            box-shadow: 0 0 0 3px rgba(102,187,106,0.1);
+        }
+
+        .code-input-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        .code-input-group .form-input {
+            flex: 1;
+        }
+
+        .get-code-btn {
+            padding: 0 16px;
+            background: var(--primary-green);
+            color: var(--active-green);
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .get-code-btn:disabled {
+            background: #E5E5EA;
+            color: var(--text-muted);
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: linear-gradient(135deg, var(--active-green), #81C784);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 24px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(102,187,106,0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(102,187,106,0.25);
+        }
+
+        .quick-login-btn {
+            width: 100%;
+            background: #F8F9FA;
+            color: var(--text-dark);
+            border: 1px solid #E5E5EA;
+            padding: 14px;
+            border-radius: 24px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 12px;
+        }
+
+        .quick-login-btn:hover {
+            background: #F0F0F0;
+        }
+
+        .login-divider {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .login-divider::before,
+        .login-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #E5E5EA;
+        }
+
+        .login-divider span {
+            padding: 0 16px;
+        }
+
+        .wechat-login-btn {
+            width: 100%;
+            background: var(--wechat-green);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 24px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(7,193,96,0.2);
+        }
+
+        .wechat-login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(7,193,96,0.25);
+        }
+
+        .login-footer {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .login-footer a {
+            color: var(--active-green);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="phone-container">
+    <div class="login-brand">
+        <div class="login-logo">
+            <i class="fa-solid fa-leaf"></i>
+        </div>
+        <h1 class="login-title">每日打卡</h1>
+        <p class="login-subtitle">记录每一天，见证每一次成长</p>
+    </div>
+
+    <div class="test-account-tip">
+        测试账号：<code>test@example.com</code>，验证码：<code>123456</code>
+    </div>
+
+    <div class="login-form">
+        <div class="form-group">
+            <label class="form-label">邮箱地址</label>
+            <input type="email" class="form-input" id="email" placeholder="请输入您的邮箱" value="test@example.com">
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">验证码</label>
+            <div class="code-input-group">
+                <input type="text" class="form-input" id="code" placeholder="请输入验证码" maxlength="6" value="123456">
+                <button class="get-code-btn" id="getCodeBtn" onclick="getCode()">获取验证码</button>
+            </div>
+        </div>
+
+        <button class="btn-primary" onclick="emailLogin()">
+            邮箱登录
+        </button>
+
+        <button class="quick-login-btn" onclick="quickLogin()">
+            一键快速体验（无需登录）
+        </button>
+
+        <div class="login-divider">
+            <span>其他登录方式</span>
+        </div>
+
+        <button class="wechat-login-btn" onclick="wechatLogin()">
+            <i class="fa-brands fa-weixin" style="font-size: 20px;"></i>
+            微信一键登录
+        </button>
+    </div>
+
+    <div class="login-footer">
+        登录即表示您同意
+        <a href="#">《用户服务协议》</a> 和
+        <a href="#">《隐私政策》</a>
+    </div>
+</div>
+
+<!-- Toast提示 -->
+<div id="toast" class="toast"></div>
+
+<script>
+    // 全局变量
+    let codeCountdown = 60;
+    let codeTimer = null;
+
+    // 默认测试账号
+    const TEST_ACCOUNT = {
+        email: 'test@example.com',
+        code: '123456'
+    };
+
+    // 显示Toast提示
+    function showToast(message, duration = 2000) {
+        const toast = document.getElementById('toast');
+        toast.innerText = message;
+        toast.classList.add('show');
+
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, duration);
+    }
+
+    // 获取验证码
+    function getCode() {
+        const email = document.getElementById('email').value.trim();
+
+        // 简单邮箱格式验证
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if(!emailRegex.test(email)) {
+            showToast('请输入有效的邮箱地址');
+            return;
+        }
+
+        // 开始倒计时
+        const btn = document.getElementById('getCodeBtn');
+        btn.disabled = true;
+        codeCountdown = 60;
+
+        codeTimer = setInterval(() => {
+            codeCountdown--;
+            btn.innerText = `${codeCountdown}s`;
+
+            if(codeCountdown <= 0) {
+                clearInterval(codeTimer);
+                btn.disabled = false;
+                btn.innerText = '获取验证码';
+            }
+        }, 1000);
+
+        showToast('验证码已发送，测试验证码：123456');
+    }
+
+    // 邮箱登录（修复跳转问题）
+    function emailLogin() {
+        const email = document.getElementById('email').value.trim();
+        const code = document.getElementById('code').value.trim();
+
+        if(email === '') {
+            showToast('请输入邮箱地址');
+            return;
+        }
+
+        if(code === '') {
+            showToast('请输入验证码');
+            return;
+        }
+
+        // 验证测试账号
+        if(email === TEST_ACCOUNT.email && code === TEST_ACCOUNT.code) {
+            showToast('登录成功，正在跳转...');
+            // 延迟跳转，让用户看到提示
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1000);
+        } else {
+            showToast('邮箱或验证码错误，请使用测试账号');
+        }
+    }
+
+    // 微信登录
+    function wechatLogin() {
+        showToast('正在唤起微信登录...');
+        setTimeout(() => {
+            showToast('微信登录成功，正在跳转...');
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1000);
+        }, 1500);
+    }
+
+    // 一键快速体验
+    function quickLogin() {
+        showToast('欢迎体验每日打卡！');
+        setTimeout(() => {
+            window.location.href = 'index.html';
+        }, 800);
+    }
+</script>
+</body>
+</html>
