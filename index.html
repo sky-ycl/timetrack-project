@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>每日打卡 - 记录每一天，见证成长</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-green: #E8F5E9; /* 浅绿底色 */
+            --active-green: #66BB6A;  /* 主色调绿 */
+            --sky-blue: #4FC3F7;      /* 天空蓝 */
+            --milk-white: #FAF9F6;    /* 奶白色 */
+            --text-dark: #2C3E50;     /* 深色字 */
+            --text-muted: #8E8E93;    /* 苹果灰色字 */
+            --card-shadow: 0 8px 24px rgba(142, 142, 147, 0.06);
+            --card-radius: 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'Helvetica Neue', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--milk-white);
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* 模拟微信小程序容器 */
+        .phone-container {
+            width: 100%;
+            max-width: 414px;
+            height: 100vh;
+            max-height: 896px;
+            background: #F4F6F8;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0,0,0,0.05);
+        }
+
+        @media (min-width: 415px) {
+            .phone-container {
+                border-radius: 40px;
+                border: 8px solid #222;
+            }
+        }
+
+        /* 顶部状态栏与导航 */
+        .nav-bar {
+            background: #F4F6F8;
+            padding: 20px 20px 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 20px;
+            font-weight: 600;
+            z-index: 10;
+        }
+
+        .nav-bar .subtitle {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 400;
+            margin-top: 2px;
+        }
+
+        /* 视图核心区域 */
+        .view-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0 16px 100px 16px;
+            scroll-behavior: smooth;
+        }
+
+        .view-content::-webkit-scrollbar {
+            width: 0; /* 隐藏滚动条，保持精致感 */
+        }
+
+        .page-view {
+            display: none;
+        }
+
+        .page-view.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Apple风格卡片通用样式 */
+        .app-card {
+            background: #FFFFFF;
+            border-radius: var(--card-radius);
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(0,0,0,0.01);
+        }
+
+        /* === 首页样式 === */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .dash-item {
+            padding: 16px;
+            text-align: center;
+        }
+
+        .dash-item .num {
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--active-green);
+            margin-top: 5px;
+        }
+        .dash-item.blue .num {
+            color: var(--sky-blue);
+        }
+
+        /* 目标列表 */
+        .target-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid #F2F2F7;
+        }
+        .target-item:last-child { border-bottom: none; }
+
+        .target-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .target-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-green);
+            color: var(--active-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+        .target-icon.blue {
+            background: #E1F5FE;
+            color: var(--sky-blue);
+        }
+
+        .progress-bar-bg {
+            width: 80px;
+            height: 6px;
+            background: #E5E5EA;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 4px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--active-green);
+            border-radius: 3px;
+        }
+
+        .btn-checkin {
+            background: linear-gradient(135deg, var(--active-green), #81C784);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 500;
+            font-size: 13px;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+        .btn-checkin.checked {
+            background: #E5E5EA;
+            color: var(--text-muted);
+        }
+
+        /* === 发布页面样式 === */
+        .input-area {
+            width: 100%;
+            height: 120px;
+            border: none;
+            resize: none;
+            font-size: 15px;
+            color: var(--text-dark);
+            outline: none;
+        }
+
+        .media-uploader {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+
+        .upload-slot {
+            width: 70px;
+            height: 70px;
+            border-radius: 12px;
+            background: #F2F2F7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .setting-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid #F2F2F7;
+        }
+        .setting-row:last-child { border-bottom: none; }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--active-green);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 24px;
+            font-size: 16px;
+            font-weight: 500;
+            margin-top: 20px;
+            box-shadow: 0 4px 12px rgba(102,187,106,0.2);
+        }
+
+        /* === 社区广场样式 === */
+        .search-box {
+            background: #E5E5EA;
+            border-radius: 10px;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+        .search-box input {
+            border: none;
+            background: transparent;
+            outline: none;
+            width: 100%;
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #CCC;
+            object-fit: cover;
+        }
+        .post-tag {
+            background: var(--primary-green);
+            color: var(--active-green);
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-left: auto;
+        }
+        .post-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin: 10px 0;
+        }
+        .post-actions {
+            display: flex;
+            gap: 20px;
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid #F2F2F7;
+        }
+        .action-btn { cursor: pointer; }
+        .action-btn.active { color: #E57373; }
+
+        /* === 个人中心样式 === */
+        .profile-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: linear-gradient(135deg, #E8F5E9, #E1F5FE);
+        }
+        .profile-avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            border: 3px solid white;
+        }
+
+        /* 底部导航栏 */
+        .tab-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 76px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding-bottom: 12px;
+            z-index: 10;
+        }
+
+        .tab-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 11px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .tab-item i {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .tab-item.active {
+            color: var(--active-green);
+        }
+
+        /* 隐藏复选框默认样式，做原生感开关 */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #E5E5EA;
+            transition: .3s;
+            border-radius: 24px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px; width: 18px;
+            left: 3px; bottom: 3px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+        input:checked + .slider { background-color: var(--active-green); }
+        input:checked + .slider:before { transform: translateX(20px); }
+    </style>
+</head>
+<body>
+
+<div class="phone-container">
+    
+    <div class="nav-bar">
+        <div>
+            <span id="nav-title">今天</span>
+            <div class="subtitle" id="nav-subtitle">记录生活，见证成长</div>
+        </div>
+        <i class="fa-regular fa-bell" style="font-size: 18px; color: var(--text-dark);"></i>
+    </div>
+
+    <div class="view-content">
+
+        <div id="view-home" class="page-view active">
+            <div class="app-card" style="background: linear-gradient(135deg, #E8F5E9, #FFF); position: relative; overflow: hidden;">
+                <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 4px;">今天，也要好好生活呀！🌸</h3>
+                <p style="font-size: 13px; color: #555;">完成打卡，为今天注入满满的正能量。</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="app-card dash-item">
+                    <span style="font-size: 12px; color: var(--text-muted);">连续打卡</span>
+                    <div class="num">12<span style="font-size: 14px; font-weight:400; color:var(--text-dark);"> 天</span></div>
+                </div>
+                <div class="app-card dash-item blue">
+                    <span style="font-size: 12px; color: var(--text-muted);">本月打卡</span>
+                    <div class="num">18<span style="font-size: 14px; font-weight:400; color:var(--text-dark);"> 次</span></div>
+                </div>
+            </div>
+
+            <div class="app-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                    <h4 style="font-weight: 600;">当前目标进度</h4>
+                    <span style="font-size: 12px; color: var(--active-green); cursor: pointer;"><i class="fa-solid fa-plus"></i> 新建目标</span>
+                </div>
+
+                <div class="target-item">
+                    <div class="target-left">
+                        <div class="target-icon"><i class="fa-solid fa-book"></i></div>
+                        <div>
+                            <div style="font-size: 14px; font-weight: 500;">每日早起阅读</div>
+                            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 70%;"></div></div>
+                        </div>
+                    </div>
+                    <button class="btn-checkin" onclick="toggleCheckIn(this)">打卡</button>
+                </div>
+
+                <div class="target-item">
+                    <div class="target-left">
+                        <div class="target-icon blue"><i class="fa-solid fa-dumbbell"></i></div>
+                        <div>
+                            <div style="font-size: 14px; font-weight: 500;">健身与有氧</div>
+                            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 40%; background: var(--sky-blue)"></div></div>
+                        </div>
+                    </div>
+                    <button class="btn-checkin" onclick="toggleCheckIn(this)">打卡</button>
+                </div>
+
+                <div class="target-item">
+                    <div class="target-left">
+                        <div class="target-icon" style="background:#FFF3E0; color:#FFB74D;"><i class="fa-solid fa-bed"></i></div>
+                        <div>
+                            <div style="font-size: 14px; font-weight: 500;">23:00 前早睡</div>
+                            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 90%; background: #FFB74D"></div></div>
+                        </div>
+                    </div>
+                    <button class="btn-checkin checked">已完结</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-publish" class="page-view">
+            <div class="app-card">
+                <textarea class="input-area" placeholder="这一刻的想法... 记录生活的美好瞬间。"></textarea>
+                
+                <div class="media-uploader">
+                    <div class="upload-slot"><i class="fa-solid fa-image" style="font-size: 18px; margin-bottom:4px;"></i>照片</div>
+                    <div class="upload-slot"><i class="fa-solid fa-video" style="font-size: 18px; margin-bottom:4px;"></i>视频</div>
+                </div>
+            </div>
+
+            <div class="app-card">
+                <div class="setting-row">
+                    <span style="font-size: 14px;"><i class="fa-solid fa-earth-asia" style="margin-right: 8px; color: var(--text-muted);"></i> 公开可见 (同步到广场)</span>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="setting-row">
+                    <span style="font-size: 14px;"><i class="fa-solid fa-clock" style="margin-right: 8px; color: var(--text-muted);"></i> 开启微信消息提醒</span>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <button class="btn-submit" onclick="switchTab('square')">发布打卡记录</button>
+        </div>
+
+        <div id="view-square" class="page-view">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="搜索你感兴趣的习惯与打卡...">
+            </div>
+
+            <div class="app-card">
+                <div class="post-header">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop" class="avatar" alt="用户头像">
+                    <div>
+                        <div style="font-size: 14px; font-weight: 500;">陈小浅</div>
+                        <div style="font-size: 11px; color: var(--text-muted);">2小时前</div>
+                    </div>
+                    <span class="post-tag"># 每日早起阅读</span>
+                </div>
+                <p style="font-size: 14px; line-height: 1.5;">今天完成了《原子习惯》第三章。把大目标拆解，果真让坚持变得更轻松了，奶白色的温润晨光配咖啡真治愈。☕️</p>
+                <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=500&auto=format&fit=crop" class="post-img" alt="打卡图片">
+                <div class="post-actions">
+                    <span class="action-btn" onclick="toggleLike(this)"><i class="fa-regular fa-heart"></i> 24</span>
+                    <span class="action-btn"><i class="fa-regular fa-comment"></i> 5</span>
+                </div>
+            </div>
+
+            <div class="app-card">
+                <div class="post-header">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop" class="avatar" alt="用户头像">
+                    <div>
+                        <div style="font-size: 14px; font-weight: 500;">张不困</div>
+                        <div style="font-size: 11px; color: var(--text-muted);">5小时前</div>
+                    </div>
+                    <span class="post-tag" style="background:#E1F5FE; color:var(--sky-blue)"># 健身与有氧</span>
+                </div>
+                <p style="font-size: 14px; line-height: 1.5;">下班打卡！流汗的感觉太棒了，战胜懒惰的一天！🏃‍♂️🔥</p>
+                <div class="post-actions">
+                    <span class="action-btn" onclick="toggleLike(this)"><i class="fa-regular fa-heart"></i> 42</span>
+                    <span class="action-btn"><i class="fa-regular fa-comment"></i> 11</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-profile" class="page-view">
+            <div class="app-card profile-card">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop" class="profile-avatar" alt="我的头像">
+                <div>
+                    <h3 style="font-size: 18px; font-weight: 600;">极简主义的生活家</h3>
+                    <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">ID: 9527110 | 坚持打卡第46天</p>
+                </div>
+            </div>
+
+            <div class="app-card">
+                <h4 style="font-weight: 600; margin-bottom: 14px;">成长数据可视化</h4>
+                <div style="display: flex; justify-content: space-between; text-align: center;">
+                    <div>
+                        <div style="font-size: 20px; font-weight: 600; color: var(--active-green);">158</div>
+                        <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">总打卡次数</div>
+                    </div>
+                    <div style="border-left: 1px solid #E5E5EA;"></div>
+                    <div>
+                        <div style="font-size: 20px; font-weight: 600; color: var(--sky-blue);">92%</div>
+                        <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">本月完成率</div>
+                    </div>
+                    <div style="border-left: 1px solid #E5E5EA;"></div>
+                    <div>
+                        <div style="font-size: 20px; font-weight: 600; color: #FFB74D;">4</div>
+                        <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">进行中的目标</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="app-card" style="padding: 10px 20px;">
+                <div class="setting-row" style="cursor: pointer;">
+                    <span style="font-size: 14px;"><i class="fa-regular fa-folder-open" style="margin-right:10px; color: var(--sky-blue)"></i> 我的历史动态</span>
+                    <i class="fa-solid fa-chevron-right" style="font-size:12px; color:var(--text-muted);"></i>
+                </div>
+                <div class="setting-row" style="cursor: pointer;">
+                    <span style="font-size: 14px;"><i class="fa-solid fa-bars-progress" style="margin-right:10px; color: var(--active-green)"></i> 管理目标箱</span>
+                    <i class="fa-solid fa-chevron-right" style="font-size:12px; color:var(--text-muted);"></i>
+                </div>
+                <div class="setting-row" style="cursor: pointer;">
+                    <span style="font-size: 14px;"><i class="fa-solid fa-shield-halved" style="margin-right:10px; color: #FF8A65"></i> 隐私与高级设置</span>
+                    <i class="fa-solid fa-chevron-right" style="font-size:12px; color:var(--text-muted);"></i>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="tab-bar">
+        <div class="tab-item active" onclick="switchTab('home')">
+            <i class="fa-solid fa-house-chimney-window"></i>
+            <span>今日</span>
+        </div>
+        <div class="tab-item" onclick="switchTab('publish')">
+            <i class="fa-solid fa-circle-plus" style="font-size: 24px; color: var(--active-green);"></i>
+            <span>记录</span>
+        </div>
+        <div class="tab-item" onclick="switchTab('square')">
+            <i class="fa-solid fa-compass"></i>
+            <span>广场</span>
+        </div>
+        <div class="tab-item" onclick="switchTab('profile')">
+            <i class="fa-solid fa-user-heart"></i>
+            <span>我的</span>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Tab 页面切换逻辑
+    function switchTab(targetView) {
+        // 1. 清理所有页面的激活状态
+        document.querySelectorAll('.page-view').forEach(view => view.classList.remove('active'));
+        document.querySelectorAll('.tab-item').forEach(item => item.classList.remove('active'));
+
+        // 2. 激活指定的目标页面
+        const currentView = document.getElementById(`view-${targetView}`);
+        if(currentView) currentView.classList.add('active');
+
+        // 3. 更新 Tab 按钮的激活高亮高亮状态
+        const tabs = document.querySelectorAll('.tab-item');
+        if(targetView === 'home') {
+            tabs[0].classList.add('active');
+            updateNavBar('今天', '记录生活，见证成长');
+        } else if(targetView === 'publish') {
+            tabs[1].classList.add('active');
+            updateNavBar('发布打卡', '随时随地，留下印记');
+        } else if(targetView === 'square') {
+            tabs[2].classList.add('active');
+            updateNavBar('动态广场', '看看大家今天都在坚持什么');
+        } else if(targetView === 'profile') {
+            tabs[3].classList.add('active');
+            updateNavBar('成长空间', '独一无二的个人成长档案');
+        }
+    }
+
+    // 联动更新顶部导航文字
+    function updateNavBar(title, subtitle) {
+        document.getElementById('nav-title').innerText = title;
+        document.getElementById('nav-subtitle').innerText = subtitle;
+    }
+
+    // 模拟快速打卡点击
+    function toggleCheckIn(btn) {
+        if(!btn.classList.contains('checked')) {
+            btn.classList.add('checked');
+            btn.innerText = '已打卡';
+            btn.style.background = '#E5E5EA';
+            btn.style.color = '#8E8E93';
+        }
+    }
+
+    // 广场点赞交互
+    function toggleLike(btn) {
+        const icon = btn.querySelector('i');
+        if(icon.classList.contains('fa-regular')) {
+            icon.className = 'fa-solid fa-heart animate__animated animate__pulse';
+            btn.style.color = '#E57373';
+        } else {
+            icon.className = 'fa-regular fa-heart';
+            btn.style.color = '#8E8E93';
+        }
+    }
+</script>
+</body>
+</html>
