@@ -2,7 +2,7 @@ import { defineConfig, presetUno, transformerDirectives, transformerVariantGroup
 import { presetUni } from '@uni-helper/unocss-preset-uni'
 
 export default defineConfig({
-  presets: [presetUno(), presetUni()],
+  presets: [presetUno({ preflight: false }), presetUni()],
   transformers: [transformerDirectives(), transformerVariantGroup()],
   envMode: 'build',
   theme: {
