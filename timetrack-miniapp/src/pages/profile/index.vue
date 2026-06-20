@@ -37,7 +37,7 @@ function onLogout() {
 </script>
 
 <template>
-  <view class="px-safe pt-md pb-24 space-y-md">
+  <view class="px-safe pt-md pb-24 flex-col gap-md">
     <ProfileHeader :user="profile" @edit="goEdit" />
     <GrowthGrid :stats="stats" />
     <MenuList @navigate="onNavigate" @logout="onLogout" />

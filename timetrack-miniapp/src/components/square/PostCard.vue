@@ -6,7 +6,7 @@ const emit = defineEmits<{ like: [postId: string]; tap: [postId: string] }>()
 </script>
 
 <template>
-  <view class="card p-md space-y-sm" @click="emit('tap', post.id)">
+  <view class="card p-md flex-col gap-sm" @click="emit('tap', post.id)">
     <view class="flex items-center justify-between">
       <view class="flex items-center gap-xs">
         <wd-avatar :src="post.author.avatar" size="40px" />

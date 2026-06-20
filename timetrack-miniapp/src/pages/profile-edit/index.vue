@@ -42,7 +42,7 @@ async function handleSave() {
   <view class="px-safe py-md pb-32">
     <AppNavbar title="编辑资料" show-back />
 
-    <view class="card p-lg space-y-lg mt-lg">
+    <view class="card p-lg flex-col gap-lg mt-lg">
       <view>
         <text class="text-label-sm text-text-muted mb-xs block">昵称</text>
         <wd-input v-model="nickname" placeholder="请输入你的昵称" clearable />
@@ -64,7 +64,7 @@ async function handleSave() {
       </view>
     </view>
 
-    <view class="card p-lg space-y-lg mt-md">
+    <view class="card p-lg flex-col gap-lg mt-md">
       <view>
         <text class="text-label-sm text-text-muted mb-xs block">破壳日</text>
         <view @click="showDatePicker = true">

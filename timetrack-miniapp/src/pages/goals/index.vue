@@ -31,7 +31,7 @@ async function onCreateGoal(data: { name: string; icon: string; color: string; f
 </script>
 
 <template>
-  <view class="px-safe py-md pb-24 space-y-lg">
+  <view class="px-safe py-md pb-24 flex-col gap-lg">
     <view class="flex items-center justify-between">
       <text class="text-headline-md text-text-main">我的目标</text>
       <text class="text-body-md text-text-muted">{{ goalStore.activeGoals.length }} 个进行中</text>
@@ -41,7 +41,7 @@ async function onCreateGoal(data: { name: string; icon: string; color: string; f
       <wd-tab v-for="t in tabs" :key="t.value" :value="t.value" :title="t.label" />
     </wd-tabs>
 
-    <view class="space-y-md">
+    <view class="flex-col gap-md">
       <GoalCard
         v-for="goal in filteredGoals"
         :key="goal.id"

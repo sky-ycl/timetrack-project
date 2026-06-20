@@ -17,7 +17,7 @@ const goal = computed(() => goalStore.goals.find(g => g.id === goalId.value))
 <template>
   <view class="px-safe py-md pb-24" v-if="goal">
     <AppNavbar :title="goal.name" show-back />
-    <view class="card p-lg space-y-md">
+    <view class="card p-lg flex-col gap-md">
       <view class="flex items-center gap-md">
         <view class="w-16 h-16 rounded-full flex items-center justify-center" :style="{ backgroundColor: goal.color + '20' }">
           <wd-icon :name="goal.icon" size="36px" :color="goal.color" />

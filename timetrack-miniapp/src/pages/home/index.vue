@@ -19,14 +19,14 @@ function onCheckin(goalId: string) {
 </script>
 
 <template>
-  <view class="px-safe pt-md pb-24 max-w-[600px] mx-auto space-y-lg">
+  <view class="px-safe pt-md pb-24 max-w-[600px] mx-auto flex-col gap-lg">
     <WelcomeHeader :user="user" />
     <CalendarView :records="calendarRecords" />
     <StatsGrid />
 
     <view>
       <text class="text-title-lg text-text-main mb-md block">今日目标</text>
-      <view class="space-y-md">
+      <view class="flex-col gap-md">
         <TodoTaskItem
           v-for="goal in todayTasks"
           :key="goal.id"

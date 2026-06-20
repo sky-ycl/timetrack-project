@@ -26,7 +26,7 @@ function goDetail(postId: string) {
 </script>
 
 <template>
-  <view class="px-safe py-md pb-24 space-y-lg">
+  <view class="px-safe py-md pb-24 flex-col gap-lg">
     <wd-search v-model="searchQuery" placeholder="探索习惯与生活方式..." />
 
     <view class="flex gap-sm overflow-x-auto pb-xs">
@@ -38,7 +38,7 @@ function goDetail(postId: string) {
       >{{ t }}</wd-tag>
     </view>
 
-    <view class="space-y-md">
+    <view class="flex-col gap-md">
       <PostCard
         v-for="post in postStore.posts"
         :key="post.id"
