@@ -12,10 +12,11 @@ export function useHomeDashboard() {
     todayTasks: goalStore.activeGoals,
     calendarRecords: checkinStore.currentMonthRecords,
     fetchAll: async () => {
+      const now = new Date()
       await Promise.all([
         userStore.fetchProfile(),
         goalStore.fetchAll(),
-        checkinStore.fetchMonth(2026, 6),
+        checkinStore.fetchMonth(now.getFullYear(), now.getMonth() + 1),
       ])
     },
   }

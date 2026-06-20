@@ -1,6 +1,6 @@
 import { ref, computed } from 'vue'
 
-export function useCountdown(max: number) {
+export function useCharCounter(max: number) {
   const text = ref('')
 
   const remaining = computed(() => max - text.value.length)

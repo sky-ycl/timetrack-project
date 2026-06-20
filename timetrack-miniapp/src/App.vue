@@ -17,6 +17,7 @@ const hideNavbarPages = [
   'pages/profile-edit/index',
   'pages/goal-detail/index',
   'pages/post-detail/index',
+  'pages/checkin/index',
 ]
 
 const currentRoute = ref('')

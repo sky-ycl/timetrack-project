@@ -5,7 +5,7 @@ import type { CheckinRecord } from '@/mock/types'
 
 const props = defineProps<{ records: CheckinRecord[] }>()
 
-const { year, month, title, prevMonth, nextMonth, generateDays } = useCalendar(2026, 6)
+const { year, month, title, prevMonth, nextMonth, generateDays } = useCalendar()
 
 const checkedDates = computed(() => props.records.map(r => r.date))
 const days = computed(() => generateDays(checkedDates.value))

@@ -1,13 +1,17 @@
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
+import { onLoad } from '@dcloudio/uni-app'
 import { useGoalStore } from '@/stores/goal'
 import AppNavbar from '@/components/layout/AppNavbar.vue'
 
 const goalStore = useGoalStore()
 onMounted(() => goalStore.fetchAll())
 
-const goalId = '' // populated from route query — uni-app routing
-const goal = computed(() => goalStore.goals.find(g => g.id === goalId))
+const goalId = ref('')
+onLoad((query: any) => {
+  goalId.value = query?.id || ''
+})
+const goal = computed(() => goalStore.goals.find(g => g.id === goalId.value))
 </script>
 
 <template>

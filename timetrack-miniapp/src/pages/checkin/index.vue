@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useCheckinStore } from '@/stores/checkin'
-import { useCountdown } from '@/composables/useCountdown'
+import { useCharCounter } from '@/composables/useCharCounter'
 import type { Mood } from '@/mock/types'
 import AppNavbar from '@/components/layout/AppNavbar.vue'
 import MoodSelector from '@/components/checkin/MoodSelector.vue'
 import CheckinSettings from '@/components/checkin/CheckinSettings.vue'
 
 const checkinStore = useCheckinStore()
-const { text, remaining, update } = useCountdown(500)
+const { text, remaining } = useCharCounter(500)
 const mood = ref<Mood>('neutral')
 const images = ref<string[]>([])
 

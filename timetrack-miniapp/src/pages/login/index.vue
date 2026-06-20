@@ -46,6 +46,12 @@ async function handleLogin() {
 function quickExperience() {
   uni.switchTab({ url: '/pages/home/index' })
 }
+
+function handleWechatLogin() {
+  // WeChat one-tap login — calls wx.login in production
+  uni.showToast({ title: '微信登录（待接入）', icon: 'none' })
+  quickExperience()
+}
 </script>
 
 <template>
@@ -98,7 +104,7 @@ function quickExperience() {
       </view>
 
       <!-- WeChat Login -->
-      <wd-button block type="success" size="large" round>
+      <wd-button block type="success" size="large" round @click="handleWechatLogin">
         <wd-icon name="chat" size="20px" color="#fff" />
         <text class="ml-sm">微信一键登录</text>
       </wd-button>
