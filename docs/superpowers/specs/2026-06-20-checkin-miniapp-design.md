@@ -35,11 +35,15 @@
 | 构建工具 | Vite | uni-app 官方推荐 |
 | 语言 | TypeScript | 类型安全 |
 
-### 组件分工原则
+### 组件分工原则（按 UI 元素 → 实现方式映射）
 
-- **Wot Design Uni**：负责交互行为（开关切换、弹出动画、日期选择、文件上传、表单校验、Toast/MessageBox、图标）
-- **UnoCSS**：负责视觉样式（颜色、圆角、阴影、间距、字体、渐变）
-- **手写 Vue 组件**：负责自定义 Layout 和业务组件（日历、统计卡片、目标卡片、动态卡片、导航栏、心情选择器等）
+| UI 层 | 实现方式 | 覆盖范围 |
+|-------|---------|---------|
+| **Wot Design Uni** | 直接用 | 导航栏、TabBar、日历面板、宫格、卡片(容器)、标签、头像、进度条、搜索栏、输入框、开关、弹出层、上传、Toast、Cell 列表、Fab 悬浮按钮、骨架屏、加载更多、状态提示、遮罩、分割线、徽章、按钮 |
+| **UnoCSS** | 原子 class | 颜色、圆角、阴影、间距、字体、渐变 |
+| **手写 Vue 组件** | 组合 Wot + UnoCSS | 心情选择器、今日目标卡片、欢迎头部、个人头部、目标卡片内容、动态卡片内容、创建目标表单 |
+
+**手写组件数量**：从原来的 ~25 个 缩减为 **~12 个**（其余全用 Wot Design Uni 提供）
 
 ---
 
@@ -69,35 +73,25 @@ timetrack-miniapp/
 │   │   └── profile-edit/index.vue  # 编辑资料页
 │   ├── components/
 │   │   ├── layout/
-│   │   │   ├── AppNavbar.vue       # 顶部导航栏
-│   │   │   └── AppTabbar.vue       # 底部 TabBar（自定义，非 pages.json 原生）
+│   │   │   ├── AppNavbar.vue       # wd-navbar 封装（标题、返回、通知入口）
+│   │   │   └── AppTabbar.vue       # wd-tabbar + wd-fab 组合（居中打卡按钮）
 │   │   ├── home/
-│   │   │   ├── WelcomeHeader.vue   # 用户头像 + 昵称 + 通知
-│   │   │   ├── CalendarView.vue    # 月历组件
-│   │   │   ├── StatsGrid.vue       # 四宫格数据统计
-│   │   │   └── TodoTaskItem.vue    # 今日目标项
+│   │   │   ├── WelcomeHeader.vue   # 手写：用户头像(wd-avatar) + 昵称 + 通知(wd-badge)
+│   │   │   ├── CalendarView.vue    # wd-calendar-view 封装（打卡标记样式定制）
+│   │   │   ├── StatsGrid.vue       # wd-grid 封装（四宫格数据卡片）
+│   │   │   └── TodoTaskItem.vue    # 手写：今日目标卡片 + 打卡按钮(wd-button)
 │   │   ├── goal/
-│   │   │   ├── GoalTabs.vue        # 分类标签(进行中/已完成/已暂停)
-│   │   │   ├── GoalCard.vue        # 目标卡片
-│   │   │   └── CreateGoalSheet.vue # 创建目标 Bottom Sheet
+│   │   │   ├── GoalCard.vue        # wd-card 封装 + 手写内容（图标/进度/百分比）
+│   │   │   └── CreateGoalSheet.vue # wd-popup + wd-input + wd-radio 表单
 │   │   ├── checkin/
-│   │   │   ├── TextArea.vue        # 文字输入 + 字数统计
-│   │   │   ├── MoodSelector.vue    # 心情选择器
-│   │   │   ├── MediaUploader.vue   # 照片/视频上传
-│   │   │   └── CheckinSettings.vue # 发布设置列表
+│   │   │   ├── MoodSelector.vue    # 手写：五种心情按钮组
+│   │   │   └── CheckinSettings.vue # wd-cell + wd-switch 封装
 │   │   ├── square/
-│   │   │   ├── SearchBar.vue       # 搜索栏
-│   │   │   ├── TopicTags.vue       # 热门话题横向滑动
-│   │   │   └── PostCard.vue        # 动态卡片
-│   │   ├── profile/
-│   │   │   ├── ProfileHeader.vue   # 个人信息卡片
-│   │   │   ├── GrowthGrid.vue      # 六宫格成长数据
-│   │   │   └── MenuList.vue        # 功能菜单列表
-│   │   └── shared/
-│   │       ├── Avatar.vue          # 头像
-│   │       ├── ProgressBar.vue     # 进度条
-│   │       ├── EmptyState.vue      # 空状态
-│   │       └── Toast.vue           # 轻提示
+│   │   │   └── PostCard.vue        # wd-card 封装 + 手写内容（作者/图文/互动）
+│   │   └── profile/
+│   │       ├── ProfileHeader.vue   # 手写：头像(wd-avatar) + 信息 + 打卡徽章
+│   │       ├── GrowthGrid.vue      # wd-grid 封装（六宫格成长数据）
+│   │       └── MenuList.vue        # wd-cell 列表封装
 │   ├── stores/                    # Pinia Store（只管状态，不直接 import mock）
 │   │   ├── user.ts             # 用户信息 + 登录状态 + token（持久化）
 │   │   ├── goal.ts             # 目标 CRUD（目标本身，不含打卡行为）
@@ -242,55 +236,59 @@ const { user, todayTasks, calendarData, stats } = useHomeDashboard()
 
 ## 4. 组件树
 
+> 标记说明：`[W]` = Wot 组件直接用，`[C]` = 手写组件（组合 Wot + UnoCSS）
+
 ### 4.1 页面组件树
 
 ```
 App.vue
-├── AppNavbar          (顶部导航栏 — 登录页/编辑资料页不显示)
-├── <router-view>      (页面切换)
-└── AppTabbar          (自定义底部Tab — 仅 5 个 Tab 页显示)
+├── [W] wd-navbar          (AppNavbar 封装)
+├── <router-view>
+└── [W] wd-tabbar + wd-fab (AppTabbar 封装，中心打卡按钮)
 
 ── 页面层级 ──
 
 login/index.vue
-  └── 自包含: 品牌标识 + 邮箱表单 + 微信按钮 + 协议勾选
+  └── [W] wd-input / wd-button / [W] wd-icon
+      (品牌标识 + 邮箱表单 + 微信按钮 + 协议勾选)
 
-home/index.vue               → 消费 useHomeDashboard()
-  ├── WelcomeHeader           → 来自 composable 的 user
-  ├── CalendarView            → 来自 composable 的 calendarData
-  ├── StatsGrid               → 来自 composable 的 stats
-  └── TodoTaskItem[]          → 来自 composable 的 todayTasks
+home/index.vue                     → 消费 useHomeDashboard()
+  ├── [C] WelcomeHeader            → [W] wd-avatar + wd-badge
+  ├── [W] wd-calendar-view         → CalendarView 封装
+  ├── [W] wd-grid                  → StatsGrid 封装 (四宫格)
+  └── [C] TodoTaskItem[]           → [W] wd-button(打卡)
 
 goals/index.vue
-  ├── GoalTabs                → 本地状态(activeTab)
-  ├── GoalCard[]              → 读 goalStore (按 tab 过滤)
-  └── CreateGoalSheet         → 写 goalStore → goalService.create()
+  ├── [W] wd-tabs                 → 进行中/已完成/已暂停
+  ├── [C] GoalCard[]              → [W] wd-card + [W] wd-progress
+  └── [W] wd-popup + wd-input + wd-radio → CreateGoalSheet
 
-goal-detail/index.vue         ⚠️新增
-  └── (目标历史打卡记录、趋势统计)
+goal-detail/index.vue
+  └── (打卡历史 + 趋势统计)
 
 checkin/index.vue
-  ├── TextArea                → 本地状态(text) + useCountdown
-  ├── MoodSelector            → 本地状态(mood)
-  ├── MediaUploader           → 本地状态(files[])
-  ├── CheckinSettings         → 本地状态(public/tag/reminder)
-  └── [发布按钮]              → checkinStore.publish() → checkinService
+  ├── [W] wd-textarea             → 文字输入 + 字数统计
+  ├── [C] MoodSelector            → 五种心情按钮组
+  ├── [W] wd-upload               → 照片/视频上传
+  ├── [W] wd-cell + wd-switch     → CheckinSettings
+  └── [W] wd-button               → 发布打卡
 
 square/index.vue
-  ├── SearchBar               → 本地状态(query)
-  ├── TopicTags               → 本地状态(activeTopic)
-  └── PostCard[]              → 读 postStore
+  ├── [W] wd-search               → 搜索栏
+  ├── [W] wd-tag (横向 scroll-view) → 热门话题
+  ├── [C] PostCard[]              → [W] wd-card
+  └── [W] wd-loadmore             → 加载更多
 
-post-detail/index.vue         ⚠️新增
+post-detail/index.vue
   └── (动态详情 + 评论列表)
 
-profile/index.vue             → 消费 useProfileDashboard()
-  ├── ProfileHeader           → 来自 composable 的 profile
-  ├── GrowthGrid              → 来自 composable 的 growthData
-  └── MenuList                → 纯展示 + 事件冒泡
+profile/index.vue                   → 消费 useProfileDashboard()
+  ├── [C] ProfileHeader            → [W] wd-avatar + 打卡天数徽章
+  ├── [W] wd-grid                  → GrowthGrid (六宫格)
+  └── [W] wd-cell                  → MenuList (菜单项)
 
 profile-edit/index.vue
-  └── 自包含表单              → 读/写 userStore → userService
+  └── [W] wd-input / wd-textarea / wd-datetime-picker / wd-picker / [W] wd-radio
 ```
 
 ---
@@ -605,23 +603,82 @@ export async function request<T>(config: RequestConfig): Promise<T> {
 
 ---
 
-## 附录 A：Wot Design Uni 组件使用清单
+## 附录 A：Wot Design Uni 组件使用清单（完整映射）
 
-| UI 元素 | Wot 组件 | 备注 |
-|---------|---------|------|
-| 开关 Toggle | `<wd-switch>` | active-color 设为 active-green |
-| 底部弹出表单 | `<wd-popup position="bottom">` | 创建目标、选择标签/提醒 |
-| 打卡提醒时间选择 | `<wd-datetime-picker>` | type="time" |
-| 破壳日选择 | `<wd-datetime-picker type="date">` | 编辑资料页 |
-| 城市选择 | `<wd-picker>` | 编辑资料页 |
-| Toast 提示 | `<wd-toast>` | 打卡成功、点赞、发布 |
-| 确认弹窗 | `<wd-message-box>` | 退出登录确认 |
-| 进度条 | `<wd-progress>` | 目标完成进度 |
-| 话题标签 | `<wd-tag>` | 热门话题 + 动态内标签 |
-| 图标 | `<wd-icon>` | 所有通用图标 |
-| 邮箱输入 | `<wd-input>` | 登录页 |
-| 昵称/签名/搜索 | `<wd-input>` / `<wd-textarea>` | 表单 |
-| 照片/视频上传 | `<wd-upload>` | 打卡页 |
+### A.1 基础与展示组件
+
+| UI 元素 | Wot 组件 | 使用页面 |
+|---------|---------|---------|
+| 图标 | `<wd-icon>` | 所有页面 |
+| 头像 | `<wd-avatar>` | 首页 / 我的 / 编辑资料 |
+| 徽章（通知数） | `<wd-badge>` | WelcomeHeader |
+| 标签（话题） | `<wd-tag>` | 广场热门话题、动态内标签 |
+| 进度条 | `<wd-progress>` | 目标卡片、目标详情 |
+| 分割线 | `<wd-divider>` | 各页面卡片间 |
+| 骨架屏 | `<wd-skeleton>` | 首页/广场首屏加载 |
+| 状态提示（空/错误） | `<wd-status-tip>` | 空列表、网络错误 |
+
+### A.2 容器与布局组件
+
+| UI 元素 | Wot 组件 | 使用页面 |
+|---------|---------|---------|
+| 卡片容器 | `<wd-card>` | GoalCard、PostCard 外壳 |
+| 宫格（四宫格/六宫格） | `<wd-grid>` | StatsGrid、GrowthGrid |
+| 列表项（菜单） | `<wd-cell>` | MenuList、CheckinSettings |
+| 导航栏 | `<wd-navbar>` | AppNavbar 封装 |
+| 底部标签栏 | `<wd-tabbar>` | AppTabbar 封装 |
+| 标签页切换 | `<wd-tabs>` | 目标页（进行中/已完成/已暂停） |
+| 悬浮按钮 | `<wd-fab>` | 底部打卡按钮（居中突出） |
+| 遮罩层 | `<wd-overlay>` | 弹窗背景 |
+| 粘性布局 | `<wd-sticky>` | 页面吸顶元素 |
+| 加载更多 | `<wd-loadmore>` | 广场动态列表底部 |
+| 加载中 | `<wd-loading>` | 提交按钮内加载 |
+
+### A.3 表单与输入组件
+
+| UI 元素 | Wot 组件 | 使用页面 |
+|---------|---------|---------|
+| 文本输入 | `<wd-input>` | 登录(邮箱)、创建目标(名称)、编辑资料(昵称/城市) |
+| 多行输入 | `<wd-textarea>` | 打卡页(文字记录)、编辑资料(签名) |
+| 搜索栏 | `<wd-search>` | 广场页顶部搜索 |
+| 开关 Toggle | `<wd-switch>` | 打卡设置(公开可见) |
+| 单选框 | `<wd-radio>` | 创建目标(频率选择)、编辑资料(性别) |
+| 文件上传 | `<wd-upload>` | 打卡页(照片/视频) |
+| 按钮 | `<wd-button>` | 登录/发布/保存/取消 等 |
+
+### A.4 弹窗与反馈组件
+
+| UI 元素 | Wot 组件 | 使用页面 |
+|---------|---------|---------|
+| 底部弹出层 | `<wd-popup position="bottom">` | 创建目标、添加标签、打卡提醒 |
+| Toast 轻提示 | `<wd-toast>` / `useToast()` | 打卡成功、点赞、发布、错误提示 |
+| 消息确认框 | `<wd-message-box>` | 退出登录二次确认 |
+| 动作面板 | `<wd-action-sheet>` | 头像更换(拍照/相册) |
+
+### A.5 选择器组件
+
+| UI 元素 | Wot 组件 | 使用页面 |
+|---------|---------|---------|
+| 日历面板 | `<wd-calendar-view>` | 首页日历 |
+| 日期时间选择 | `<wd-datetime-picker>` | 打卡提醒(时间)、编辑资料(破壳日) |
+| 普通选择器 | `<wd-picker>` | 编辑资料(城市选择) |
+
+### A.6 需手写的组件（仅 12 个）
+
+| 手写组件 | 原因 | 组合的 Wot 组件 |
+|---------|------|---------------|
+| AppNavbar | 封装标题/返回/通知统一风格 | wd-navbar + wd-badge |
+| AppTabbar | 中心打卡按钮突出布局 | wd-tabbar + wd-fab |
+| WelcomeHeader | 特定头像+昵称+通知布局 | wd-avatar + wd-badge |
+| CalendarView | 打卡标记样式定制 | wd-calendar-view |
+| StatsGrid | 四宫格统计卡片样式 | wd-grid |
+| TodoTaskItem | 特定图标+名称+打卡按钮布局 | wd-button |
+| GoalCard | 图标+进度条+百分比特定布局 | wd-card + wd-progress |
+| CreateGoalSheet | 表单字段组合+校验 | wd-popup + wd-input + wd-radio |
+| MoodSelector | 五种心情按钮组自定义交互 | wd-icon |
+| CheckinSettings | 设置项组合 | wd-cell + wd-switch |
+| PostCard | 头像+图文+互动特定布局 | wd-card + wd-icon |
+| GrowthGrid | 六宫格成长数据统计 | wd-grid |
 
 ## 附录 B：Store 设计速查
 
