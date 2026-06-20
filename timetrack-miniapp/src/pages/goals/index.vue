@@ -1,0 +1,68 @@
+<script setup lang="ts">
+import { onMounted, ref, computed } from 'vue'
+import { useGoalStore } from '@/stores/goal'
+import type { GoalStatus, GoalFrequency } from '@/mock/types'
+import GoalCard from '@/components/goal/GoalCard.vue'
+import CreateGoalSheet from '@/components/goal/CreateGoalSheet.vue'
+
+const goalStore = useGoalStore()
+const createSheet = ref<InstanceType<typeof CreateGoalSheet>>()
+
+const tabs = [
+  { value: 'active' as GoalStatus, label: '进行中' },
+  { value: 'completed' as GoalStatus, label: '已完成' },
+  { value: 'paused' as GoalStatus, label: '已暂停' },
+]
+
+onMounted(() => goalStore.fetchAll())
+
+const filteredGoals = computed(() =>
+  goalStore.goals.filter(g => g.status === goalStore.activeTab)
+)
+
+function goDetail(goalId: string) {
+  uni.navigateTo({ url: `/pages/goal-detail/index?id=${goalId}` })
+}
+
+async function onCreateGoal(data: { name: string; icon: string; color: string; frequency: GoalFrequency }) {
+  await goalStore.createGoal({ ...data, status: 'active' })
+  uni.showToast({ title: '目标创建成功', icon: 'success' })
+}
+</script>
+
+<template>
+  <view class="px-safe py-md pb-24 space-y-lg">
+    <view class="flex items-center justify-between">
+      <text class="font-headline-md text-text-main">我的目标</text>
+      <text class="font-body-md text-text-muted">{{ goalStore.activeGoals.length }} 个进行中</text>
+    </view>
+
+    <wd-tabs v-model="goalStore.activeTab">
+      <wd-tab v-for="t in tabs" :key="t.value" :value="t.value" :title="t.label" />
+    </wd-tabs>
+
+    <view class="space-y-md">
+      <GoalCard
+        v-for="goal in filteredGoals"
+        :key="goal.id"
+        :goal="goal"
+        @tap="goDetail"
+      />
+      <wd-status-tip
+        v-if="filteredGoals.length === 0"
+        image="content"
+        :tip="`暂无${tabs.find(t => t.value === goalStore.activeTab)?.label}的目标`"
+      />
+    </view>
+
+    <view
+      class="w-full border-2 border-dashed border-outline-variant rounded-lg p-lg flex flex-col items-center gap-2 mt-4"
+      @click="createSheet?.open()"
+    >
+      <wd-icon name="add" size="32px" color="#bfcaba" />
+      <text class="font-title-lg text-outline-variant">创建新目标</text>
+    </view>
+
+    <CreateGoalSheet ref="createSheet" @create="onCreateGoal" />
+  </view>
+</template>
