@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
+import AppNavbar from '@/components/layout/AppNavbar.vue'
 import { useUserStore } from '@/stores/user'
 import type { Gender } from '@/mock/types'
 
@@ -10,6 +11,7 @@ const bio = ref('')
 const gender = ref<Gender>('secret')
 const birthday = ref('')
 const city = ref('')
+const showDatePicker = ref(false)
 
 onMounted(async () => {
   if (!userStore.currentUser) await userStore.fetchProfile()
@@ -65,7 +67,12 @@ async function handleSave() {
     <view class="card p-lg space-y-lg mt-md">
       <view>
         <text class="font-label-sm text-text-muted mb-xs block">破壳日</text>
-        <wd-input v-model="birthday" placeholder="选择你的生日" readonly @click="/* open date picker */" />
+        <view @click="showDatePicker = true">
+          <wd-input v-model="birthday" placeholder="选择你的生日" readonly />
+        </view>
+        <wd-popup v-model="showDatePicker" position="bottom">
+          <wd-datetime-picker v-model="birthday" type="date" @confirm="showDatePicker = false" />
+        </wd-popup>
       </view>
 
       <view>

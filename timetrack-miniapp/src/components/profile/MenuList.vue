@@ -19,7 +19,6 @@ const menuItems = [
       v-for="item in menuItems" :key="item.key"
       :title="item.label"
       :icon="item.icon"
-      icon-color=""
       is-link
       @click="emit('navigate', item.key)"
     />
