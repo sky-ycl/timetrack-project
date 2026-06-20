@@ -1,0 +1,97 @@
+{
+  "pages": [
+    {
+      "path": "pages/home/index",
+      "style": {
+        "navigationBarTitleText": "首页",
+        "navigationBarBackgroundColor": "#FAF9F6",
+        "navigationBarTextStyle": "black"
+      }
+    },
+    {
+      "path": "pages/goals/index",
+      "style": {
+        "navigationBarTitleText": "目标",
+        "navigationBarBackgroundColor": "#FAF9F6",
+        "navigationBarTextStyle": "black"
+      }
+    },
+    {
+      "path": "pages/checkin/index",
+      "style": {
+        "navigationBarTitleText": "发布打卡",
+        "navigationBarBackgroundColor": "#FAF9F6",
+        "navigationBarTextStyle": "black"
+      }
+    },
+    {
+      "path": "pages/square/index",
+      "style": {
+        "navigationBarTitleText": "广场",
+        "navigationBarBackgroundColor": "#FAF9F6",
+        "navigationBarTextStyle": "black"
+      }
+    },
+    {
+      "path": "pages/profile/index",
+      "style": {
+        "navigationBarTitleText": "我的",
+        "navigationBarBackgroundColor": "#FAF9F6",
+        "navigationBarTextStyle": "black"
+      }
+    },
+    {
+      "path": "pages/profile-edit/index",
+      "style": {
+        "navigationBarTitleText": "编辑资料",
+        "navigationBarBackgroundColor": "#FAF9F6",
+        "navigationBarTextStyle": "black"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "Habit Sanctuary",
+    "navigationBarBackgroundColor": "#FAF9F6",
+    "backgroundColor": "#FAF9F6",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#7F8C8D",
+    "selectedColor": "#126d27",
+    "backgroundColor": "#FAF9F6",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页",
+        "iconPath": "static/icons/home.png",
+        "selectedIconPath": "static/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/goals/index",
+        "text": "目标",
+        "iconPath": "static/icons/target.png",
+        "selectedIconPath": "static/icons/target-active.png"
+      },
+      {
+        "pagePath": "pages/checkin/index",
+        "text": "打卡",
+        "iconPath": "static/icons/add-circle.png",
+        "selectedIconPath": "static/icons/add-circle-active.png"
+      },
+      {
+        "pagePath": "pages/square/index",
+        "text": "广场",
+        "iconPath": "static/icons/explore.png",
+        "selectedIconPath": "static/icons/explore-active.png"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的",
+        "iconPath": "static/icons/person.png",
+        "selectedIconPath": "static/icons/person-active.png"
+      }
+    ]
+  }
+}
