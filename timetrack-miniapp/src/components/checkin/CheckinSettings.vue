@@ -17,7 +17,7 @@ const tags = ['#日常', '#打卡', '#进步', '#极简生活', '#每日晨读']
       </view>
       <wd-switch v-model="isPublic" active-color="#66BB6A" />
     </view>
-    <view class="flex items-center justify-between p-md border-b border-outline-variant/20" @click="/* open tag sheet */">
+    <view class="flex items-center justify-between p-md border-b border-outline-variant/20" @click="() => {}">
       <view class="flex items-center gap-sm">
         <wd-icon name="tag" size="20px" />
         <text class="font-body-lg">添加标签</text>
@@ -27,7 +27,7 @@ const tags = ['#日常', '#打卡', '#进步', '#极简生活', '#每日晨读']
         <wd-icon name="arrow-right" size="16px" color="#bfcaba" />
       </view>
     </view>
-    <view class="flex items-center justify-between p-md" @click="/* open time picker */">
+    <view class="flex items-center justify-between p-md" @click="() => {}">
       <view class="flex items-center gap-sm">
         <wd-icon name="alarm" size="20px" />
         <text class="font-body-lg">打卡提醒</text>
