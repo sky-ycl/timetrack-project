@@ -16,6 +16,7 @@ function onCheckin(goalId: string) {
   goalStore.checkin(goalId)
   uni.showToast({ title: '打卡成功！', icon: 'success' })
 }
+import AppTabbar from '@/components/layout/AppTabbar.vue'
 </script>
 
 <template>
@@ -41,4 +42,6 @@ function onCheckin(goalId: string) {
       </view>
     </view>
   </view>
+  <AppTabbar />
+
 </template>

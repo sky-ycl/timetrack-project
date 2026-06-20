@@ -28,6 +28,7 @@ async function onCreateGoal(data: { name: string; icon: string; color: string; f
   await goalStore.createGoal({ ...data, status: 'active' })
   uni.showToast({ title: '目标创建成功', icon: 'success' })
 }
+import AppTabbar from '@/components/layout/AppTabbar.vue'
 </script>
 
 <template>
@@ -65,4 +66,6 @@ async function onCreateGoal(data: { name: string; icon: string; color: string; f
 
     <CreateGoalSheet ref="createSheet" @create="onCreateGoal" />
   </view>
+  <AppTabbar />
+
 </template>

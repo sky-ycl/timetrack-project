@@ -23,6 +23,7 @@ function onLike(postId: string) {
 function goDetail(postId: string) {
   uni.navigateTo({ url: `/pages/post-detail/index?id=${postId}` })
 }
+import AppTabbar from '@/components/layout/AppTabbar.vue'
 </script>
 
 <template>
@@ -49,4 +50,6 @@ function goDetail(postId: string) {
       <wd-loadmore v-if="postStore.posts.length > 0" state="finished" />
     </view>
   </view>
+  <AppTabbar />
+
 </template>

@@ -34,6 +34,7 @@ function onLogout() {
     },
   })
 }
+import AppTabbar from '@/components/layout/AppTabbar.vue'
 </script>
 
 <template>
@@ -42,4 +43,6 @@ function onLogout() {
     <GrowthGrid :stats="stats" />
     <MenuList @navigate="onNavigate" @logout="onLogout" />
   </view>
+  <AppTabbar />
+
 </template>
