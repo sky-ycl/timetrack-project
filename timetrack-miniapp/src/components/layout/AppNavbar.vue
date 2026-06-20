@@ -21,7 +21,7 @@ function goBack() {
     <view class="w-10 h-10 flex items-center justify-center">
       <wd-icon v-if="showBack" name="arrow-left" size="24px" @click="goBack" />
     </view>
-    <text class="font-headline-md text-primary">{{ title }}</text>
+    <text class="text-headline-md text-primary">{{ title }}</text>
     <view class="w-10 h-10 flex items-center justify-center">
       <slot name="right" />
     </view>

@@ -1,5 +1,5 @@
 import { defineConfig, presetUno } from 'unocss'
-import presetUni from '@uni-helper/unocss-preset-uni'
+import { presetUni } from '@uni-helper/unocss-preset-uni'
 
 export default defineConfig({
   presets: [presetUno(), presetUni()],
@@ -41,9 +41,9 @@ export default defineConfig({
   shortcuts: {
     'card': 'bg-surface-lowest rounded-DEFAULT shadow-[0_8px_30px_rgba(0,0,0,0.04)]',
     'nav-glass': 'bg-[rgba(250,249,246,0.85)]',
-    'btn-primary': 'bg-gradient-to-r from-active-green to-primary-container text-white rounded-full font-title-lg shadow-[0_4px_15px_rgba(102,187,106,0.3)]',
+    'btn-primary': 'bg-gradient-to-r from-active-green to-primary-container text-white rounded-full text-title-lg shadow-[0_4px_15px_rgba(102,187,106,0.3)]',
     'btn-fab': 'bg-gradient-to-tr from-active-green to-primary-container text-white rounded-full shadow-lg',
-    'tag-chip': 'px-sm py-xs rounded-full font-label-sm',
-    'input-field': 'bg-surface rounded-DEFAULT border border-outline-variant/40 py-sm px-md font-body-lg',
+    'tag-chip': 'px-sm py-xs rounded-full text-label-sm',
+    'input-field': 'bg-surface rounded-DEFAULT border border-outline-variant/40 py-sm px-md text-body-lg',
   },
 })

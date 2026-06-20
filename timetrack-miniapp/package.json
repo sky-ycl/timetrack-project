@@ -9,7 +9,9 @@
   "dependencies": {
     "@dcloudio/uni-app": "3.0.0-alpha-5010320260611001",
     "@dcloudio/uni-mp-weixin": "3.0.0-alpha-5010320260611001",
+    "@unocss/preset-legacy-compat": "^66.7.2",
     "pinia": "^2.1.7",
+    "unocss-applet": "^0.12.2",
     "vue": "^3.4.0",
     "wot-design-uni": "^1.14.0"
   },

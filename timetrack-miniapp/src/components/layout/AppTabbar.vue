@@ -32,7 +32,7 @@ function switchTab(path: string) {
         @click="switchTab(tab.path)"
       >
         <wd-icon :name="tab.icon" size="24px" color="#7F8C8D" />
-        <text class="font-label-sm text-text-muted mt-1">{{ tab.label }}</text>
+        <text class="text-label-sm text-text-muted mt-1">{{ tab.label }}</text>
       </view>
     </template>
   </view>
