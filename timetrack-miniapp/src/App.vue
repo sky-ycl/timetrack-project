@@ -38,12 +38,13 @@ onShow(() => {
 
 const showTabbar = computed(() => tabBarPages.includes(currentRoute.value))
 const showNavbar = computed(() => !hideNavbarPages.includes(currentRoute.value))
+const contentClass = computed(() => showTabbar.value ? 'pb-24' : '')
 </script>
 
 <template>
   <view class="min-h-screen bg-surface">
     <AppNavbar v-if="showNavbar" />
-    <view :class="showTabbar ? 'pb-24' : ''">
+    <view :class="contentClass">
       <router-view />
     </view>
     <AppTabbar v-if="showTabbar" />

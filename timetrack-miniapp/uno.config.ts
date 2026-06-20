@@ -7,12 +7,12 @@ export default defineConfig({
   envMode: 'build',
   theme: {
     spacing: {
-      'xs': '8px',
-      'sm': '12px',
-      'md': '16px',
-      'lg': '24px',
-      'xl': '32px',
-      'safe': '20px',
+      'xs': '0.5rem',
+      'sm': '0.75rem',
+      'md': '1rem',
+      'lg': '1.5rem',
+      'xl': '2rem',
+      'safe': '1.25rem',
     },
     colors: {
       primary: '#126d27',
@@ -45,12 +45,12 @@ export default defineConfig({
       full: '9999px',
     },
     fontSize: {
-      'display-lg': ['28px', { lineHeight: '36px', fontWeight: '700' }],
-      'headline-md': ['24px', { lineHeight: '32px', fontWeight: '600' }],
-      'title-lg': ['20px', { lineHeight: '28px', fontWeight: '600' }],
-      'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
-      'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
-      'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      'display-lg': ['28px', { 'line-height': '36px', 'font-weight': '700' }],
+      'headline-md': ['24px', { 'line-height': '32px', 'font-weight': '600' }],
+      'title-lg': ['20px', { 'line-height': '28px', 'font-weight': '600' }],
+      'body-lg': ['16px', { 'line-height': '24px', 'font-weight': '400' }],
+      'body-md': ['14px', { 'line-height': '22px', 'font-weight': '400' }],
+      'label-sm': ['12px', { 'line-height': '16px', 'font-weight': '500' }],
     },
   },
   shortcuts: {
