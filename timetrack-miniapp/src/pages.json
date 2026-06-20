@@ -1,0 +1,52 @@
+{
+  "pages": [
+    {
+      "path": "pages/login/index",
+      "style": { "navigationBarTitleText": "登录", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/home/index",
+      "style": { "navigationBarTitleText": "每日打卡", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/goals/index",
+      "style": { "navigationBarTitleText": "目标", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/goal-detail/index",
+      "style": { "navigationBarTitleText": "目标详情", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/checkin/index",
+      "style": { "navigationBarTitleText": "发布打卡", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/square/index",
+      "style": { "navigationBarTitleText": "广场", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/post-detail/index",
+      "style": { "navigationBarTitleText": "动态详情", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/profile/index",
+      "style": { "navigationBarTitleText": "我的", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/profile-edit/index",
+      "style": { "navigationBarTitleText": "编辑资料", "navigationStyle": "custom" }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "每日打卡",
+    "backgroundColor": "#faf9f6",
+    "backgroundTextStyle": "light"
+  },
+  "easycom": {
+    "autoscan": true,
+    "custom": {
+      "^wd-(.*)": "wot-design-uni/components/wd-$1/wd-$1.vue"
+    }
+  }
+}
