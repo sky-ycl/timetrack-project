@@ -21,8 +21,8 @@ const items = computed(() => [
       class="card rounded-[20px] p-md flex flex-col items-center justify-center text-center"
     >
       <wd-icon :name="item.icon" size="28px" :color="item.color" />
-      <text class="font-headline-md text-text-main">{{ item.value }}</text>
-      <text class="font-label-sm text-text-muted mt-1">{{ item.label }}</text>
+      <text class="text-headline-md text-text-main">{{ item.value }}</text>
+      <text class="text-label-sm text-text-muted mt-1">{{ item.label }}</text>
     </view>
   </wd-grid>
 </template>

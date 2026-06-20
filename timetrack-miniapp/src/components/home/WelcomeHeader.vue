@@ -7,7 +7,7 @@ const props = defineProps<{ user: User | null }>()
 <template>
   <view class="flex items-center gap-sm">
     <wd-avatar :src="user?.avatar" size="40px" />
-    <text class="font-display-lg text-primary">{{ user?.nickname || '加油' }}</text>
+    <text class="text-display-lg text-primary">{{ user?.nickname || '加油' }}</text>
     <view class="ml-auto">
       <wd-badge :value="3">
         <wd-icon name="notification" size="24px" />

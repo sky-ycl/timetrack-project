@@ -16,14 +16,14 @@ const emit = defineEmits<{ tap: [goalId: string] }>()
           <wd-icon :name="goal.icon" size="24px" :color="goal.color" />
         </view>
         <view>
-          <text class="font-title-lg text-text-main">{{ goal.name }}</text>
-          <text class="font-label-sm text-text-muted mt-1">
+          <text class="text-title-lg text-text-main">{{ goal.name }}</text>
+          <text class="text-label-sm text-text-muted mt-1">
             连续 {{ goal.streak }} 天 · 总计 {{ goal.totalCount }} 次
           </text>
         </view>
       </view>
       <view class="flex items-center gap-1">
-        <text class="font-title-lg" :style="{ color: goal.color }">{{ goal.progress }}%</text>
+        <text class="text-title-lg" :style="{ color: goal.color }">{{ goal.progress }}%</text>
         <wd-icon name="arrow-right" size="20px" color="#bfcaba" />
       </view>
     </view>

@@ -36,15 +36,15 @@ defineExpose({ open, close })
 <template>
   <wd-popup v-model="visible" position="bottom" :safe-area-inset-bottom="true">
     <view class="p-lg">
-      <text class="font-headline-md text-text-main mb-lg block">创建新目标</text>
+      <text class="text-headline-md text-text-main mb-lg block">创建新目标</text>
 
       <view class="mb-lg">
-        <text class="font-label-sm text-text-muted mb-xs block">目标名称</text>
+        <text class="text-label-sm text-text-muted mb-xs block">目标名称</text>
         <wd-input v-model="name" placeholder="例如：每日早起阅读" clearable />
       </view>
 
       <view class="mb-lg">
-        <text class="font-label-sm text-text-muted mb-xs block">选择图标</text>
+        <text class="text-label-sm text-text-muted mb-xs block">选择图标</text>
         <view class="flex gap-md">
           <view
             v-for="opt in iconOptions"
@@ -60,7 +60,7 @@ defineExpose({ open, close })
       </view>
 
       <view class="mb-xl">
-        <text class="font-label-sm text-text-muted mb-xs block">打卡频率</text>
+        <text class="text-label-sm text-text-muted mb-xs block">打卡频率</text>
         <wd-radio-group v-model="frequency" shape="button">
           <wd-radio value="daily">每天</wd-radio>
           <wd-radio value="weekday">工作日</wd-radio>

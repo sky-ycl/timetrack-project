@@ -44,18 +44,18 @@ async function handleSave() {
 
     <view class="card p-lg space-y-lg mt-lg">
       <view>
-        <text class="font-label-sm text-text-muted mb-xs block">昵称</text>
+        <text class="text-label-sm text-text-muted mb-xs block">昵称</text>
         <wd-input v-model="nickname" placeholder="请输入你的昵称" clearable />
       </view>
 
       <view>
-        <text class="font-label-sm text-text-muted mb-xs block">个性签名</text>
+        <text class="text-label-sm text-text-muted mb-xs block">个性签名</text>
         <wd-textarea v-model="bio" placeholder="写下一句治愈自己的话吧..." :maxlength="100" :rows="3" />
-        <text class="font-label-sm text-text-muted text-right">{{ bio.length }}/100</text>
+        <text class="text-label-sm text-text-muted text-right">{{ bio.length }}/100</text>
       </view>
 
       <view>
-        <text class="font-label-sm text-text-muted mb-xs block">性别</text>
+        <text class="text-label-sm text-text-muted mb-xs block">性别</text>
         <wd-radio-group v-model="gender" shape="button">
           <wd-radio value="male">男生</wd-radio>
           <wd-radio value="female">女生</wd-radio>
@@ -66,7 +66,7 @@ async function handleSave() {
 
     <view class="card p-lg space-y-lg mt-md">
       <view>
-        <text class="font-label-sm text-text-muted mb-xs block">破壳日</text>
+        <text class="text-label-sm text-text-muted mb-xs block">破壳日</text>
         <view @click="showDatePicker = true">
           <wd-input v-model="birthday" placeholder="选择你的生日" readonly />
         </view>
@@ -76,7 +76,7 @@ async function handleSave() {
       </view>
 
       <view>
-        <text class="font-label-sm text-text-muted mb-xs block">常驻城市</text>
+        <text class="text-label-sm text-text-muted mb-xs block">常驻城市</text>
         <wd-input v-model="city" placeholder="选择你的城市" readonly />
       </view>
     </view>

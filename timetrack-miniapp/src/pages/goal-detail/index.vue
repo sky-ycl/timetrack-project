@@ -23,12 +23,12 @@ const goal = computed(() => goalStore.goals.find(g => g.id === goalId.value))
           <wd-icon :name="goal.icon" size="36px" :color="goal.color" />
         </view>
         <view>
-          <text class="font-headline-md text-text-main">{{ goal.name }}</text>
-          <text class="font-body-md text-text-muted">连续 {{ goal.streak }} 天 · 总计 {{ goal.totalCount }} 次</text>
+          <text class="text-headline-md text-text-main">{{ goal.name }}</text>
+          <text class="text-body-md text-text-muted">连续 {{ goal.streak }} 天 · 总计 {{ goal.totalCount }} 次</text>
         </view>
       </view>
       <wd-progress :percentage="goal.progress" :color="goal.color" stroke-width="8px" />
-      <text class="font-label-sm text-text-muted">完成进度 {{ goal.progress }}%</text>
+      <text class="text-label-sm text-text-muted">完成进度 {{ goal.progress }}%</text>
     </view>
     <!-- check-in history list here -->
   </view>

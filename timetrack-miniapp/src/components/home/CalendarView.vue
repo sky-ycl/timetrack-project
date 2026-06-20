@@ -17,13 +17,13 @@ const weekHeaders = ['一', '二', '三', '四', '五', '六', '日']
     <view class="flex items-center justify-between mb-md">
       <view class="flex items-center gap-2">
         <wd-icon name="arrow-left" size="20px" @click="prevMonth" />
-        <text class="font-title-lg text-text-main">{{ title }}</text>
+        <text class="text-title-lg text-text-main">{{ title }}</text>
         <wd-icon name="arrow-right" size="20px" @click="nextMonth" />
       </view>
     </view>
 
     <view class="grid grid-cols-7 gap-xs text-center mb-2">
-      <text v-for="h in weekHeaders" :key="h" class="font-label-sm text-text-muted">{{ h }}</text>
+      <text v-for="h in weekHeaders" :key="h" class="text-label-sm text-text-muted">{{ h }}</text>
     </view>
 
     <view class="grid grid-cols-7 gap-xs text-center">

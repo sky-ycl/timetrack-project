@@ -32,17 +32,17 @@ async function handlePublish() {
     <view class="space-y-lg mt-lg">
       <view class="card p-lg">
         <wd-textarea v-model="text" placeholder="记录今天的收获与心情..." :maxlength="500" :rows="5" />
-        <text class="font-label-sm text-text-muted text-right block mt-sm">{{ text.length }}/500</text>
+        <text class="text-label-sm text-text-muted text-right block mt-sm">{{ text.length }}/500</text>
       </view>
 
       <view class="flex gap-md">
         <view class="flex-1 h-24 rounded-lg bg-soft-mint/30 border border-dashed border-primary-fixed-dim flex items-center justify-center gap-xs">
           <wd-icon name="image" size="24px" color="#126d27" />
-          <text class="font-label-sm text-primary">照片</text>
+          <text class="text-label-sm text-primary">照片</text>
         </view>
         <view class="flex-1 h-24 rounded-lg bg-surface-variant/30 border border-dashed border-outline-variant flex items-center justify-center gap-xs">
           <wd-icon name="video" size="24px" color="#707a6d" />
-          <text class="font-label-sm text-text-muted">视频</text>
+          <text class="text-label-sm text-text-muted">视频</text>
         </view>
       </view>
 

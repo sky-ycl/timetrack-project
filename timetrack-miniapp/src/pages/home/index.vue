@@ -25,7 +25,7 @@ function onCheckin(goalId: string) {
     <StatsGrid />
 
     <view>
-      <text class="font-title-lg text-text-main mb-md block">今日目标</text>
+      <text class="text-title-lg text-text-main mb-md block">今日目标</text>
       <view class="space-y-md">
         <TodoTaskItem
           v-for="goal in todayTasks"

@@ -33,8 +33,8 @@ async function onCreateGoal(data: { name: string; icon: string; color: string; f
 <template>
   <view class="px-safe py-md pb-24 space-y-lg">
     <view class="flex items-center justify-between">
-      <text class="font-headline-md text-text-main">我的目标</text>
-      <text class="font-body-md text-text-muted">{{ goalStore.activeGoals.length }} 个进行中</text>
+      <text class="text-headline-md text-text-main">我的目标</text>
+      <text class="text-body-md text-text-muted">{{ goalStore.activeGoals.length }} 个进行中</text>
     </view>
 
     <wd-tabs v-model="goalStore.activeTab">
@@ -60,7 +60,7 @@ async function onCreateGoal(data: { name: string; icon: string; color: string; f
       @click="createSheet?.open()"
     >
       <wd-icon name="add" size="32px" color="#bfcaba" />
-      <text class="font-title-lg text-outline-variant">创建新目标</text>
+      <text class="text-title-lg text-outline-variant">创建新目标</text>
     </view>
 
     <CreateGoalSheet ref="createSheet" @create="onCreateGoal" />

@@ -24,8 +24,8 @@ function handleCheckin() {
         <wd-icon :name="goal.icon" size="24px" :color="goal.color" />
       </view>
       <view>
-        <text class="font-body-lg text-text-main">{{ goal.name }}</text>
-        <text class="font-label-sm text-text-muted mt-1">已坚持 {{ goal.streak }} 天</text>
+        <text class="text-body-lg text-text-main">{{ goal.name }}</text>
+        <text class="text-label-sm text-text-muted mt-1">已坚持 {{ goal.streak }} 天</text>
       </view>
     </view>
     <wd-button

@@ -1,9 +1,19 @@
-import { defineConfig, presetUno } from 'unocss'
+import { defineConfig, presetUno, transformerDirectives, transformerVariantGroup } from 'unocss'
 import { presetUni } from '@uni-helper/unocss-preset-uni'
 
 export default defineConfig({
   presets: [presetUno(), presetUni()],
+  transformers: [transformerDirectives(), transformerVariantGroup()],
+  envMode: 'build',
   theme: {
+    spacing: {
+      'xs': '8px',
+      'sm': '12px',
+      'md': '16px',
+      'lg': '24px',
+      'xl': '32px',
+      'safe': '20px',
+    },
     colors: {
       primary: '#126d27',
       'primary-container': '#66bb6a',

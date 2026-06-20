@@ -14,7 +14,7 @@ const moods: { key: Mood; label: string; icon: string; color: string }[] = [
 
 <template>
   <view class="card p-md">
-    <text class="font-body-md text-text-muted mb-md block">今日心情</text>
+    <text class="text-body-md text-text-muted mb-md block">今日心情</text>
     <view class="flex justify-between px-sm">
       <view
         v-for="m in moods" :key="m.key"
@@ -23,7 +23,7 @@ const moods: { key: Mood; label: string; icon: string; color: string }[] = [
         @click="model = m.key"
       >
         <wd-icon :name="m.icon" size="32px" :color="model === m.key ? m.color : '#bfcaba'" />
-        <text class="font-label-sm" :class="model === m.key ? 'text-primary font-bold' : 'text-text-muted'">
+        <text class="text-label-sm" :class="model === m.key ? 'text-primary font-bold' : 'text-text-muted'">
           {{ m.label }}
         </text>
       </view>
