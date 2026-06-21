@@ -39,14 +39,14 @@ import AppTabbar from '@/components/layout/AppTabbar.vue'
       >{{ t }}</wd-tag>
     </view>
 
-    <view class="flex-col gap-md">
-      <PostCard
-        v-for="post in postStore.posts"
-        :key="post.id"
-        :post="post"
-        @like="onLike"
-        @tap="goDetail"
-      />
+    <view>
+      <view v-for="post in postStore.posts" :key="post.id" class="mb-md">
+        <PostCard
+          :post="post"
+          @like="onLike"
+          @tap="goDetail"
+        />
+      </view>
       <wd-loadmore v-if="postStore.posts.length > 0" state="finished" />
     </view>
   </view>
