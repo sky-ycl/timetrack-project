@@ -18,8 +18,8 @@ function goBack() {
 
 <template>
   <view class="nav-glass sticky top-0 z-40 flex items-center justify-between px-safe py-md">
-    <view class="w-10 h-10 flex items-center justify-center">
-      <wd-icon v-if="showBack" name="arrow-left" size="24px" @click="goBack" />
+    <view class="w-10 h-10 flex items-center justify-center" @click="goBack">
+      <image v-if="showBack" src="/static/icons/arrow-left.svg" mode="aspectFit" style="width: 24px; height: 24px;" />
     </view>
     <text class="text-headline-md text-primary">{{ title }}</text>
     <view class="w-10 h-10 flex items-center justify-center">
