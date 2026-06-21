@@ -28,34 +28,32 @@ function switchTab(tab: typeof tabs[0]) {
 </script>
 
 <template>
-  <view class="nav-glass fixed bottom-0 left-0 w-full z-50 flex justify-evenly items-center px-xs pb-safe pt-xs rounded-t-lg">
-    <template v-for="tab in tabs" :key="tab.key">
-      <!-- Center FAB Button -->
-      <view
-        v-if="tab.key === 'checkin'"
-        class="relative -top-3"
-        @click="switchTab(tab)"
-      >
-        <view class="btn-fab w-14 h-14 flex items-center justify-center">
-          <image src="/static/icons/add-circle.svg" mode="aspectFit" style="width: 32px; height: 32px;" />
-        </view>
+  <view class="nav-glass fixed bottom-0 left-0 w-full z-50 flex items-center pb-safe pt-xs rounded-t-lg">
+    <!-- Home -->
+    <view class="flex-1 flex flex-col items-center justify-center py-1" @click="switchTab(tabs[0])">
+      <image :src="activeKey === 'home' ? tabs[0].iconActive : tabs[0].icon" mode="aspectFit" style="width: 24px; height: 24px;" />
+      <text class="text-label-sm mt-1" :class="activeKey === 'home' ? 'text-primary font-bold' : 'text-text-muted'">首页</text>
+    </view>
+    <!-- Goals -->
+    <view class="flex-1 flex flex-col items-center justify-center py-1" @click="switchTab(tabs[1])">
+      <image :src="activeKey === 'goals' ? tabs[1].iconActive : tabs[1].icon" mode="aspectFit" style="width: 24px; height: 24px;" />
+      <text class="text-label-sm mt-1" :class="activeKey === 'goals' ? 'text-primary font-bold' : 'text-text-muted'">目标</text>
+    </view>
+    <!-- Checkin FAB (center) -->
+    <view class="flex-1 flex flex-col items-center justify-center relative -top-3" @click="switchTab(tabs[2])">
+      <view class="btn-fab w-14 h-14 flex items-center justify-center">
+        <image src="/static/icons/add-circle.svg" mode="aspectFit" style="width: 32px; height: 32px;" />
       </view>
-      <!-- Normal Tabs -->
-      <view
-        v-else
-        class="flex flex-col items-center justify-center px-3 py-1"
-        @click="switchTab(tab)"
-      >
-        <image
-          :src="activeKey === tab.key ? tab.iconActive : tab.icon"
-          mode="aspectFit"
-          style="width: 24px; height: 24px;"
-        />
-        <text
-          class="text-label-sm mt-1"
-          :class="activeKey === tab.key ? 'text-primary font-bold' : 'text-text-muted'"
-        >{{ tab.label }}</text>
-      </view>
-    </template>
+    </view>
+    <!-- Square -->
+    <view class="flex-1 flex flex-col items-center justify-center py-1" @click="switchTab(tabs[3])">
+      <image :src="activeKey === 'square' ? tabs[3].iconActive : tabs[3].icon" mode="aspectFit" style="width: 24px; height: 24px;" />
+      <text class="text-label-sm mt-1" :class="activeKey === 'square' ? 'text-primary font-bold' : 'text-text-muted'">广场</text>
+    </view>
+    <!-- Profile -->
+    <view class="flex-1 flex flex-col items-center justify-center py-1" @click="switchTab(tabs[4])">
+      <image :src="activeKey === 'profile' ? tabs[4].iconActive : tabs[4].icon" mode="aspectFit" style="width: 24px; height: 24px;" />
+      <text class="text-label-sm mt-1" :class="activeKey === 'profile' ? 'text-primary font-bold' : 'text-text-muted'">我的</text>
+    </view>
   </view>
 </template>
