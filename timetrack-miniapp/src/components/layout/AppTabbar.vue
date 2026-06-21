@@ -33,7 +33,7 @@ function switchTab(tab: typeof tabs[0]) {
       <!-- Center FAB Button -->
       <view
         v-if="tab.key === 'checkin'"
-        class="relative -top-8"
+        class="relative -top-3"
         @click="switchTab(tab)"
       >
         <view class="btn-fab w-14 h-14 flex items-center justify-center">
