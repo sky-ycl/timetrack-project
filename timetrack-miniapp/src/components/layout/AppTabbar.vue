@@ -28,7 +28,7 @@ function switchTab(tab: typeof tabs[0]) {
 </script>
 
 <template>
-  <view class="nav-glass fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-xs pb-safe pt-xs rounded-t-lg">
+  <view class="nav-glass fixed bottom-0 left-0 w-full z-50 flex justify-evenly items-center px-xs pb-safe pt-xs rounded-t-lg">
     <template v-for="tab in tabs" :key="tab.key">
       <!-- Center FAB Button -->
       <view
