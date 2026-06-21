@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import type { GoalFrequency } from '@/mock/types'
 
 const emit = defineEmits<{
-  create: [data: { name: string; icon: string; color: string; frequency: GoalFrequency }]
+  create: [data: { name: string; icon: string; color: string; frequency: GoalFrequency; customWeekDays: number[] }]
 }>()
 
 const visible = ref(false)
@@ -11,6 +11,26 @@ const name = ref('')
 const selectedIcon = ref('menu_book')
 const selectedColor = ref('#66BB6A')
 const frequency = ref<GoalFrequency>('daily')
+const customWeekDays = ref<number[]>([])
+
+const weekDayOptions = [
+  { value: 1, label: '周一' },
+  { value: 2, label: '周二' },
+  { value: 3, label: '周三' },
+  { value: 4, label: '周四' },
+  { value: 5, label: '周五' },
+  { value: 6, label: '周六' },
+  { value: 0, label: '周日' },
+]
+
+function toggleWeekDay(day: number) {
+  const idx = customWeekDays.value.indexOf(day)
+  if (idx >= 0) {
+    customWeekDays.value.splice(idx, 1)
+  } else {
+    customWeekDays.value.push(day)
+  }
+}
 
 const iconOptions = [
   { icon: 'menu_book', svg: '/static/icons/menu-book.svg', color: '#66BB6A' },
@@ -25,7 +45,7 @@ function close() { visible.value = false }
 
 function handleCreate() {
   if (!name.value.trim()) return
-  emit('create', { name: name.value.trim(), icon: selectedIcon.value, color: selectedColor.value, frequency: frequency.value })
+  emit('create', { name: name.value.trim(), icon: selectedIcon.value, color: selectedColor.value, frequency: frequency.value, customWeekDays: customWeekDays.value })
   name.value = ''
   visible.value = false
 }
@@ -66,6 +86,18 @@ defineExpose({ open, close })
           <wd-radio value="weekday">工作日</wd-radio>
           <wd-radio value="custom">自定义</wd-radio>
         </wd-radio-group>
+        <!-- 自定义周选择器 -->
+        <view v-if="frequency === 'custom'" class="flex gap-xs mt-md flex-wrap">
+          <view
+            v-for="day in weekDayOptions"
+            :key="day.value"
+            class="px-3 py-1.5 rounded-full text-label-sm"
+            :class="customWeekDays.includes(day.value) ? 'bg-primary text-white' : 'bg-surface-container-high text-text-muted'"
+            @click="toggleWeekDay(day.value)"
+          >
+            <text>{{ day.label }}</text>
+          </view>
+        </view>
       </view>
 
       <wd-button block type="primary" size="large" round @click="handleCreate">
