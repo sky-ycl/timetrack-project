@@ -2,14 +2,11 @@
 import { ref } from 'vue'
 import { useCheckinStore } from '@/stores/checkin'
 import { useCharCounter } from '@/composables/useCharCounter'
-import type { Mood } from '@/mock/types'
 import AppNavbar from '@/components/layout/AppNavbar.vue'
-import MoodSelector from '@/components/checkin/MoodSelector.vue'
 import CheckinSettings from '@/components/checkin/CheckinSettings.vue'
 
 const checkinStore = useCheckinStore()
 const { text } = useCharCounter(500)
-const mood = ref<Mood>('neutral')
 const fileList = ref<any[]>([])
 
 // Upload success callback
@@ -30,7 +27,6 @@ function onUploadDelete(res: any) {
 async function handlePublish() {
   if (!text.value.trim()) { uni.showToast({ title: '请输入内容', icon: 'none' }); return }
   await checkinStore.publish({
-    mood: mood.value,
     content: text.value,
     images: fileList.value.map(f => f.url || f.path),
     isPublic: true,
@@ -79,7 +75,6 @@ import AppTabbar from '@/components/layout/AppTabbar.vue'
         />
       </view>
 
-      <MoodSelector v-model="mood" />
       <CheckinSettings />
 
       <wd-button block type="primary" size="large" round @click="handlePublish">
