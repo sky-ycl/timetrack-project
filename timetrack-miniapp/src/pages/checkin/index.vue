@@ -39,16 +39,16 @@ import AppTabbar from '@/components/layout/AppTabbar.vue'
 </script>
 
 <template>
-  <view class="px-safe py-md pb-24">
+  <view class="px-safe pb-24" style="padding-top: calc(var(--status-bar-height) + 40px);">
     <AppNavbar title="发布打卡" show-back />
-    <view class="flex-col gap-lg mt-lg">
-      <view class="card p-lg">
+    <view class="mt-lg">
+      <view class="card p-lg mb-md">
         <wd-textarea v-model="text" placeholder="记录今天的收获与心情..." :maxlength="500" :rows="5" />
         <text class="text-label-sm text-text-muted text-right block mt-sm">{{ text.length }}/500</text>
       </view>
 
       <!-- 照片上传 -->
-      <view class="card p-md">
+      <view class="card p-md mb-md">
         <text class="text-label-sm text-text-muted mb-sm block">照片</text>
         <wd-upload
           :file-list="fileList"
@@ -62,7 +62,7 @@ import AppTabbar from '@/components/layout/AppTabbar.vue'
       </view>
 
       <!-- 视频上传 -->
-      <view class="card p-md">
+      <view class="card p-md mb-md">
         <text class="text-label-sm text-text-muted mb-sm block">视频</text>
         <wd-upload
           :file-list="fileList"
@@ -75,7 +75,9 @@ import AppTabbar from '@/components/layout/AppTabbar.vue'
         />
       </view>
 
-      <CheckinSettings />
+      <view class="mb-md">
+        <CheckinSettings />
+      </view>
 
       <wd-button block type="primary" size="large" round @click="handlePublish">
         <wd-icon name="send" size="20px" color="#fff" />
