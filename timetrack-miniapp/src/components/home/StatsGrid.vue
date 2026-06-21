@@ -22,23 +22,23 @@ const { mode, statStreak, statTotal, statTotalLabel, statRate, statMaxStreak, to
       </view>
     </view>
 
-    <wd-grid :column="2" :gap="12">
-      <view class="bg-soft-mint/50 rounded-DEFAULT p-md flex flex-col justify-between h-24">
+    <view class="flex flex-wrap" style="margin: -8px;">
+      <view class="bg-soft-mint/50 rounded-DEFAULT p-md flex flex-col justify-between h-24" style="width: calc(50% - 16px); margin: 8px;">
         <text class="text-label-sm text-primary">连续打卡 (天)</text>
         <text class="text-display-lg text-primary">{{ statStreak }}</text>
       </view>
-      <view class="bg-pale-azure/50 rounded-DEFAULT p-md flex flex-col justify-between h-24">
+      <view class="bg-pale-azure/50 rounded-DEFAULT p-md flex flex-col justify-between h-24" style="width: calc(50% - 16px); margin: 8px;">
         <text class="text-label-sm text-secondary">{{ statTotalLabel }}</text>
         <text class="text-display-lg text-secondary">{{ statTotal }}</text>
       </view>
-      <view class="bg-tertiary-fixed/50 rounded-DEFAULT p-md flex flex-col justify-between h-24">
+      <view class="bg-tertiary-fixed/50 rounded-DEFAULT p-md flex flex-col justify-between h-24" style="width: calc(50% - 16px); margin: 8px;">
         <text class="text-label-sm text-tertiary">目标完成率</text>
         <text class="text-display-lg text-tertiary">{{ statRate }}</text>
       </view>
-      <view class="bg-surface-container-high/50 rounded-DEFAULT p-md flex flex-col justify-between h-24">
+      <view class="bg-surface-container-high/50 rounded-DEFAULT p-md flex flex-col justify-between h-24" style="width: calc(50% - 16px); margin: 8px;">
         <text class="text-label-sm text-text-muted">最长连续 (天)</text>
         <text class="text-display-lg text-text-main">{{ statMaxStreak }}</text>
       </view>
-    </wd-grid>
+    </view>
   </view>
 </template>

@@ -20,7 +20,7 @@ function onCheckin(goalId: string) {
 </script>
 
 <template>
-  <view class="px-safe pt-lg pb-24 max-w-[600px] mx-auto">
+  <view class="px-safe pb-24 max-w-[600px] mx-auto" style="padding-top: calc(var(--status-bar-height) + 40px);">
     <view class="mb-xl">
       <WelcomeHeader :user="user" />
     </view>
