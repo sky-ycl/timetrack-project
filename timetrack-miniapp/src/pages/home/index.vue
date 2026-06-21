@@ -20,7 +20,7 @@ import AppTabbar from '@/components/layout/AppTabbar.vue'
 </script>
 
 <template>
-  <view class="px-safe pt-md pb-24 max-w-[600px] mx-auto flex-col gap-lg">
+  <view class="px-safe pt-lg pb-24 max-w-[600px] mx-auto flex-col gap-xl">
     <WelcomeHeader :user="user" />
     <CalendarView :records="calendarRecords" />
     <StatsGrid />
