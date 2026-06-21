@@ -59,7 +59,7 @@ function handleWechatLogin() {
     <!-- Brand -->
     <view class="flex flex-col items-center mb-xl">
       <view class="w-20 h-20 bg-surface-lowest/80 rounded-lg flex items-center justify-center shadow-sm mb-md">
-        <wd-icon name="flower" size="40px" color="#126d27" />
+        <image src="/static/icons/spa.svg" mode="aspectFit" style="width: 40px; height: 40px;" />
       </view>
       <text class="text-display-lg text-primary tracking-tight">每日打卡</text>
       <text class="text-body-md text-text-muted mt-xs">在平静中记录每一个进步</text>
