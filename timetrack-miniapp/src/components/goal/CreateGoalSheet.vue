@@ -13,11 +13,11 @@ const selectedColor = ref('#66BB6A')
 const frequency = ref<GoalFrequency>('daily')
 
 const iconOptions = [
-  { icon: 'menu_book', color: '#66BB6A' },
-  { icon: 'fitness_center', color: '#58cafe' },
-  { icon: 'bed', color: '#E65100' },
-  { icon: 'language', color: '#4A148C' },
-  { icon: 'water_drop', color: '#4FC3F7' },
+  { icon: 'menu_book', svg: '/static/icons/menu-book.svg', color: '#66BB6A' },
+  { icon: 'fitness_center', svg: '/static/icons/fitness-center.svg', color: '#58cafe' },
+  { icon: 'bed', svg: '/static/icons/bed.svg', color: '#E65100' },
+  { icon: 'language', svg: '/static/icons/language.svg', color: '#4A148C' },
+  { icon: 'water_drop', svg: '/static/icons/task-alt.svg', color: '#4FC3F7' },
 ]
 
 function open() { visible.value = true }
@@ -35,7 +35,7 @@ defineExpose({ open, close })
 
 <template>
   <wd-popup v-model="visible" position="bottom" :safe-area-inset-bottom="true">
-    <view class="p-lg">
+    <view class="p-lg" style="min-height: 70vh; max-height: 85vh;">
       <text class="text-headline-md text-text-main mb-lg block">创建新目标</text>
 
       <view class="mb-lg">
@@ -54,7 +54,7 @@ defineExpose({ open, close })
             :style="{ backgroundColor: opt.color + '20' }"
             @click="selectedIcon = opt.icon; selectedColor = opt.color"
           >
-            <wd-icon :name="opt.icon" size="28px" :color="opt.color" />
+            <image :src="opt.svg" mode="aspectFit" style="width: 28px; height: 28px;" />
           </view>
         </view>
       </view>
