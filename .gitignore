@@ -31,3 +31,8 @@ bin/
 .idea
 timetrack-app/node_modules
 timetrack-app/dist
+
+### Mini App ###
+timetrack-miniapp/node_modules
+timetrack-miniapp/dist
+timetrack-miniapp/.unocss
