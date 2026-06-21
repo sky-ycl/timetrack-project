@@ -17,11 +17,11 @@ function goBack() {
 </script>
 
 <template>
-  <view class="nav-glass sticky top-0 z-40 flex items-center justify-between px-safe py-md">
-    <view class="w-10 h-10 flex items-center justify-center" @click="goBack">
+  <view class="nav-glass sticky top-0 z-40 flex items-center px-safe py-md">
+    <view class="w-10 h-10 flex items-center" @click="goBack">
       <image v-if="showBack" src="/static/icons/arrow-left.svg" mode="aspectFit" style="width: 24px; height: 24px;" />
     </view>
-    <text class="text-headline-md text-primary">{{ title }}</text>
+    <text class="flex-1 text-center text-headline-md text-primary">{{ title }}</text>
     <view class="w-10 h-10 flex items-center justify-center">
       <slot name="right" />
     </view>
