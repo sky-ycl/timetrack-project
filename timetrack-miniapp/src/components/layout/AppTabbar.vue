@@ -25,6 +25,10 @@ function switchTab(tab: typeof tabs[0]) {
   activeKey.value = tab.key
   uni.switchTab({ url: tab.path })
 }
+
+function openCheckin() {
+  uni.navigateTo({ url: '/pages/checkin/index' })
+}
 </script>
 
 <template>
@@ -40,10 +44,11 @@ function switchTab(tab: typeof tabs[0]) {
       <text class="text-label-sm mt-1" :class="activeKey === 'goals' ? 'text-primary font-bold' : 'text-text-muted'">目标</text>
     </view>
     <!-- Checkin FAB (center) -->
-    <view class="flex-1 flex flex-col items-center justify-center relative -top-3" @click="switchTab(tabs[2])">
+    <view class="flex-1 flex flex-col items-center justify-center relative -top-3" @click="openCheckin">
       <view class="btn-fab w-14 h-14 flex items-center justify-center">
         <image src="/static/icons/add-circle.svg" mode="aspectFit" style="width: 32px; height: 32px;" />
       </view>
+      <text class="text-label-sm text-text-muted mt-1">打卡</text>
     </view>
     <!-- Square -->
     <view class="flex-1 flex flex-col items-center justify-center py-1" @click="switchTab(tabs[3])">

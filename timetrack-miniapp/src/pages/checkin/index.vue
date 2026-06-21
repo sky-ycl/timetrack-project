@@ -35,7 +35,6 @@ async function handlePublish() {
   uni.showToast({ title: '发布成功！', icon: 'success' })
   setTimeout(() => uni.navigateBack(), 1500)
 }
-import AppTabbar from '@/components/layout/AppTabbar.vue'
 </script>
 
 <template>
@@ -85,6 +84,5 @@ import AppTabbar from '@/components/layout/AppTabbar.vue'
       </wd-button>
     </view>
   </view>
-  <AppTabbar />
 
 </template>
