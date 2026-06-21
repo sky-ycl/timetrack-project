@@ -27,7 +27,7 @@ import AppTabbar from '@/components/layout/AppTabbar.vue'
 </script>
 
 <template>
-  <view class="px-safe pb-24" style="padding-top: calc(var(--status-bar-height) + 40px);" flex-col gap-lg">
+  <view class="px-safe pb-24 flex-col gap-lg" style="padding-top: calc(var(--status-bar-height) + 40px);">
     <wd-search v-model="searchQuery" placeholder="探索习惯与生活方式..." />
 
     <view class="flex gap-sm overflow-x-auto pb-xs">
