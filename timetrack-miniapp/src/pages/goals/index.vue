@@ -51,13 +51,13 @@ import AppTabbar from '@/components/layout/AppTabbar.vue'
       </view>
     </view>
 
-    <view class="flex-col gap-md">
-      <GoalCard
-        v-for="goal in filteredGoals"
-        :key="goal.id"
-        :goal="goal"
-        @tap="goDetail"
-      />
+    <view>
+      <view v-for="goal in filteredGoals" :key="goal.id" class="mb-md">
+        <GoalCard
+          :goal="goal"
+          @tap="goDetail"
+        />
+      </view>
       <wd-status-tip
         v-if="filteredGoals.length === 0"
         image="content"
