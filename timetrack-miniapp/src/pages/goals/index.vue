@@ -66,11 +66,11 @@ import AppTabbar from '@/components/layout/AppTabbar.vue'
     </view>
 
     <view
-      class="w-full border-2 border-dashed border-outline-variant rounded-lg p-lg flex flex-col items-center gap-2"
+      class="w-full border-2 border-dashed border-outline-variant rounded-lg p-md flex flex-col items-center gap-2"
       @click="createSheet?.open()"
     >
-      <image src="/static/icons/add-circle.svg" mode="aspectFit" style="width: 32px; height: 32px;" />
-      <text class="text-title-lg text-outline-variant">创建新目标</text>
+      <image src="/static/icons/add-circle.svg" mode="aspectFit" style="width: 24px; height: 24px;" />
+      <text class="text-body-lg text-outline-variant">创建新目标</text>
     </view>
 
     <CreateGoalSheet ref="createSheet" @create="onCreateGoal" />
