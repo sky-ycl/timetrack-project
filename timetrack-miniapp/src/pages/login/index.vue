@@ -78,7 +78,7 @@ function handleWechatLogin() {
       <!-- Code -->
       <view class="mb-lg">
         <text class="text-label-sm text-text-muted ml-xs mb-xs block">验证码</text>
-        <view class="input-field flex items-center">
+        <view class="input-field flex items-center gap-sm">
           <wd-input v-model="code" placeholder="6位验证码" border="" maxlength="6" />
           <wd-button
             size="small"
