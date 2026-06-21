@@ -8,16 +8,31 @@ import MoodSelector from '@/components/checkin/MoodSelector.vue'
 import CheckinSettings from '@/components/checkin/CheckinSettings.vue'
 
 const checkinStore = useCheckinStore()
-const { text, remaining } = useCharCounter(500)
+const { text } = useCharCounter(500)
 const mood = ref<Mood>('neutral')
-const images = ref<string[]>([])
+const fileList = ref<any[]>([])
+
+// Upload success callback
+function onUploadSuccess(res: any) {
+  fileList.value.push(res.file)
+}
+
+// Upload fail callback
+function onUploadFail(_err: any) {
+  uni.showToast({ title: '上传失败', icon: 'error' })
+}
+
+// Delete file callback
+function onUploadDelete(res: any) {
+  fileList.value.splice(res.index, 1)
+}
 
 async function handlePublish() {
   if (!text.value.trim()) { uni.showToast({ title: '请输入内容', icon: 'none' }); return }
   await checkinStore.publish({
     mood: mood.value,
     content: text.value,
-    images: images.value,
+    images: fileList.value.map(f => f.url || f.path),
     isPublic: true,
     tags: ['#日常'],
   })
@@ -36,15 +51,32 @@ import AppTabbar from '@/components/layout/AppTabbar.vue'
         <text class="text-label-sm text-text-muted text-right block mt-sm">{{ text.length }}/500</text>
       </view>
 
-      <view class="flex gap-md">
-        <view class="flex-1 h-24 rounded-lg bg-soft-mint/30 border border-dashed border-primary-fixed-dim flex items-center justify-center gap-xs">
-          <wd-icon name="image" size="24px" color="#126d27" />
-          <text class="text-label-sm text-primary">照片</text>
-        </view>
-        <view class="flex-1 h-24 rounded-lg bg-surface-variant/30 border border-dashed border-outline-variant flex items-center justify-center gap-xs">
-          <wd-icon name="video" size="24px" color="#707a6d" />
-          <text class="text-label-sm text-text-muted">视频</text>
-        </view>
+      <!-- 照片上传 -->
+      <view class="card p-md">
+        <text class="text-label-sm text-text-muted mb-sm block">照片</text>
+        <wd-upload
+          :file-list="fileList"
+          :limit="9"
+          action=""
+          accept="image"
+          @success="onUploadSuccess"
+          @fail="onUploadFail"
+          @delete="onUploadDelete"
+        />
+      </view>
+
+      <!-- 视频上传 -->
+      <view class="card p-md">
+        <text class="text-label-sm text-text-muted mb-sm block">视频</text>
+        <wd-upload
+          :file-list="fileList"
+          :limit="1"
+          action=""
+          accept="video"
+          @success="onUploadSuccess"
+          @fail="onUploadFail"
+          @delete="onUploadDelete"
+        />
       </view>
 
       <MoodSelector v-model="mood" />
