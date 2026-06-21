@@ -32,7 +32,7 @@ import AppTabbar from '@/components/layout/AppTabbar.vue'
 </script>
 
 <template>
-  <view class="px-safe py-md pb-24 flex-col gap-lg">
+  <view class="px-safe pb-24 flex-col gap-lg" style="padding-top: calc(var(--status-bar-height) + 40px);">
     <view class="flex items-center justify-between">
       <text class="text-headline-md text-text-main">我的目标</text>
       <text class="text-body-md text-text-muted">{{ goalStore.activeGoals.length }} 个进行中</text>
