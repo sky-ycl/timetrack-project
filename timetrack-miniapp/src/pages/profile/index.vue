@@ -38,9 +38,13 @@ import AppTabbar from '@/components/layout/AppTabbar.vue'
 </script>
 
 <template>
-  <view class="px-safe pb-24 flex-col gap-md" style="padding-top: calc(var(--status-bar-height) + 40px);">
-    <ProfileHeader :user="profile" @edit="goEdit" />
-    <GrowthGrid :stats="stats" />
+  <view class="px-safe pb-24" style="padding-top: calc(var(--status-bar-height) + 40px);">
+    <view class="mb-md">
+      <ProfileHeader :user="profile" @edit="goEdit" />
+    </view>
+    <view class="mb-md">
+      <GrowthGrid :stats="stats" />
+    </view>
     <MenuList @navigate="onNavigate" @logout="onLogout" />
   </view>
   <AppTabbar />

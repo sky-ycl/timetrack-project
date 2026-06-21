@@ -39,7 +39,7 @@ async function handleSave() {
 </script>
 
 <template>
-  <view class="px-safe py-md pb-32">
+  <view class="px-safe pb-32" style="padding-top: calc(var(--status-bar-height) + 20px);">
     <AppNavbar title="编辑资料" show-back />
 
     <view class="card p-lg flex-col gap-lg mt-lg">
