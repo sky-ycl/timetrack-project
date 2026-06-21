@@ -33,14 +33,23 @@ import AppTabbar from '@/components/layout/AppTabbar.vue'
 
 <template>
   <view class="px-safe pb-24 flex-col gap-lg" style="padding-top: calc(var(--status-bar-height) + 40px);">
-    <view class="flex items-center justify-between">
-      <text class="text-headline-md text-text-main">我的目标</text>
-      <text class="text-body-md text-text-muted">{{ goalStore.activeGoals.length }} 个进行中</text>
+    <view class="flex items-center justify-between mb-md">
+      <view>
+        <text class="text-headline-md text-text-main">我的目标</text>
+        <text class="text-body-md text-text-muted mt-1 block">{{ goalStore.activeGoals.length }} 个进行中</text>
+      </view>
     </view>
 
-    <wd-tabs v-model="goalStore.activeTab">
-      <wd-tab v-for="t in tabs" :key="t.value" :value="t.value" :title="t.label" />
-    </wd-tabs>
+    <view class="flex gap-2 mb-md">
+      <view
+        v-for="t in tabs" :key="t.value"
+        class="px-4 py-1.5 rounded-full text-label-sm"
+        :class="goalStore.activeTab === t.value ? 'bg-primary text-white' : 'bg-surface-container-high text-text-muted'"
+        @click="goalStore.activeTab = t.value"
+      >
+        <text>{{ t.label }}</text>
+      </view>
+    </view>
 
     <view class="flex-col gap-md">
       <GoalCard
@@ -57,10 +66,10 @@ import AppTabbar from '@/components/layout/AppTabbar.vue'
     </view>
 
     <view
-      class="w-full border-2 border-dashed border-outline-variant rounded-lg p-lg flex flex-col items-center gap-2 mt-4"
+      class="w-full border-2 border-dashed border-outline-variant rounded-lg p-lg flex flex-col items-center gap-2"
       @click="createSheet?.open()"
     >
-      <wd-icon name="add" size="32px" color="#bfcaba" />
+      <image src="/static/icons/add-circle.svg" mode="aspectFit" style="width: 32px; height: 32px;" />
       <text class="text-title-lg text-outline-variant">创建新目标</text>
     </view>
 
