@@ -6,6 +6,7 @@ import WelcomeHeader from '@/components/home/WelcomeHeader.vue'
 import CalendarView from '@/components/home/CalendarView.vue'
 import StatsGrid from '@/components/home/StatsGrid.vue'
 import TodoTaskItem from '@/components/home/TodoTaskItem.vue'
+import AppTabbar from '@/components/layout/AppTabbar.vue'
 
 const { user, todayTasks, calendarRecords, fetchAll } = useHomeDashboard()
 const goalStore = useGoalStore()
@@ -16,24 +17,29 @@ function onCheckin(goalId: string) {
   goalStore.checkin(goalId)
   uni.showToast({ title: '打卡成功！', icon: 'success' })
 }
-import AppTabbar from '@/components/layout/AppTabbar.vue'
 </script>
 
 <template>
-  <view class="px-safe pt-lg pb-24 max-w-[600px] mx-auto flex-col gap-xl">
-    <WelcomeHeader :user="user" />
-    <CalendarView :records="calendarRecords" />
-    <StatsGrid />
+  <view class="px-safe pt-lg pb-24 max-w-[600px] mx-auto">
+    <view class="mb-xl">
+      <WelcomeHeader :user="user" />
+    </view>
+    <view class="mb-xl">
+      <CalendarView :records="calendarRecords" />
+    </view>
+    <view class="mb-xl">
+      <StatsGrid />
+    </view>
 
     <view>
       <text class="text-title-lg text-text-main mb-md block">今日目标</text>
-      <view class="flex-col gap-md">
-        <TodoTaskItem
-          v-for="goal in todayTasks"
-          :key="goal.id"
-          :goal="goal"
-          @checkin="onCheckin"
-        />
+      <view>
+        <view v-for="goal in todayTasks" :key="goal.id" class="mb-md">
+          <TodoTaskItem
+            :goal="goal"
+            @checkin="onCheckin"
+          />
+        </view>
         <wd-status-tip
           v-if="todayTasks.length === 0"
           image="content"
