@@ -66,7 +66,8 @@ import AppTabbar from '@/components/layout/AppTabbar.vue'
     </view>
 
     <view
-      class="w-full border-2 border-dashed border-outline-variant rounded-lg p-md flex flex-col items-center gap-2"
+      class="border-2 border-dashed border-outline-variant rounded-lg p-md flex flex-col items-center justify-center gap-2"
+      style="width: 100%;"
       @click="createSheet?.open()"
     >
       <image src="/static/icons/add-circle.svg" mode="aspectFit" style="width: 24px; height: 24px;" />
