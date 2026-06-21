@@ -10,9 +10,9 @@ const emit = defineEmits<{ like: [postId: string]; tap: [postId: string] }>()
     <view class="flex items-center justify-between">
       <view class="flex items-center gap-xs">
         <wd-avatar :src="post.author.avatar" size="40px" />
-        <view>
-          <text class="text-title-lg text-text-main">{{ post.author.nickname }}</text>
-          <text class="text-label-sm text-text-muted">{{ post.createdAt }}</text>
+        <view class="flex-col">
+          <text class="text-title-lg text-text-main block">{{ post.author.nickname }}</text>
+          <text class="text-label-sm text-text-muted mt-1 block">{{ post.createdAt }}</text>
         </view>
       </view>
     </view>
