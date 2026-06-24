@@ -2063,7 +2063,7 @@ git add -A && git commit -m "feat: 广场模块 — 动态分页列表、点赞/
 
 **Files:**
 - Create: `timetrack/timetrack-service/src/main/java/com/ycl/timetrack/service/common/GlobalExceptionHandler.java`
-- Create: `timetrack/timetrack-app/src/main/resources/schema.sql`
+- Create: `scripts/sql/schema.sql`
 
 **Interfaces:**
 - Produces: `GlobalExceptionHandler` 捕获 BusinessException、MethodArgumentNotValidException、NotLoginException，统一返回 Result
