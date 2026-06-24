@@ -129,7 +129,7 @@ CREATE TABLE IF NOT EXISTS `verify_code` (
   `email` VARCHAR(128) NOT NULL COMMENT '接收验证码的邮箱',
   `code` VARCHAR(6) NOT NULL COMMENT '6位数字验证码',
   `used` TINYINT DEFAULT 0 COMMENT '是否已使用：0未使用 1已使用',
-  `expire_at` DATETIME NOT NULL COMMENT '验证码过期时间',
+  `expire_time` DATETIME NOT NULL COMMENT '验证码过期时间',
   `deleted` TINYINT DEFAULT 0 COMMENT '逻辑删除：0未删除 1已删除',
   `state` TINYINT DEFAULT 1 COMMENT '状态：0禁用 1启用',
   `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',

@@ -15,5 +15,5 @@ public class VerifyCode extends BaseEntity {
     private String email;
     private String code;
     private Integer used;
-    private LocalDateTime expireAt;
+    private LocalDateTime expireTime;
 }
