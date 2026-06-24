@@ -36,3 +36,6 @@ timetrack-app/dist
 timetrack-miniapp/node_modules
 timetrack-miniapp/dist
 timetrack-miniapp/.unocss
+
+### Maven ###
+target/
