@@ -1,7 +1,8 @@
 # 每日打卡小程序 — 后端架构设计文档
 
-**文档版本**：v1.0
-**创建日期**：2026-06-21
+**文档版本**：v1.1  
+**创建日期**：2026-06-24  
+**更新日期**：2026-06-24  
 **技术栈**：Spring Boot 3 + MyBatis-Plus + Redis + Sa-Token + MinIO + MySQL
 
 ---
@@ -248,7 +249,7 @@ CREATE TABLE `verify_code` (
 
 ### 5.2 用户认证模块
 
-#### POST /capi/auth/send-code
+#### POST /api/auth/send-code
 发送邮箱验证码
 
 请求：
@@ -261,7 +262,7 @@ CREATE TABLE `verify_code` (
 { "code": 200, "message": "验证码已发送" }
 ```
 
-#### POST /capi/auth/login
+#### POST /api/auth/login
 邮箱验证码登录
 
 请求：
@@ -280,7 +281,7 @@ CREATE TABLE `verify_code` (
 }
 ```
 
-#### GET /capi/user/profile
+#### GET /api/user/profile
 获取当前用户信息（需登录）
 
 响应：
@@ -302,7 +303,7 @@ CREATE TABLE `verify_code` (
 }
 ```
 
-#### PUT /capi/user/profile
+#### PUT /api/user/profile
 更新用户信息
 
 请求：
@@ -316,7 +317,7 @@ CREATE TABLE `verify_code` (
 }
 ```
 
-#### POST /capi/user/avatar
+#### POST /api/user/avatar
 上传头像（multipart/form-data）
 
 请求：`file` 字段
@@ -326,7 +327,7 @@ CREATE TABLE `verify_code` (
 { "code": 200, "data": { "url": "http://minio/..." } }
 ```
 
-#### GET /capi/user/stats
+#### GET /api/user/stats
 获取用户统计数据
 
 响应：
@@ -346,7 +347,7 @@ CREATE TABLE `verify_code` (
 
 ### 5.3 目标管理模块
 
-#### GET /capi/goals?status=active
+#### GET /api/goals?status=active
 获取目标列表
 
 响应：
@@ -369,7 +370,7 @@ CREATE TABLE `verify_code` (
 }
 ```
 
-#### POST /capi/goals
+#### POST /api/goals
 创建目标
 
 请求：
@@ -383,13 +384,13 @@ CREATE TABLE `verify_code` (
 }
 ```
 
-#### PUT /capi/goals/{id}
+#### PUT /api/goals/{id}
 更新目标
 
-#### DELETE /capi/goals/{id}
+#### DELETE /api/goals/{id}
 删除目标
 
-#### POST /capi/goals/{id}/checkin
+#### POST /api/goals/{id}/checkin
 对目标执行打卡
 
 响应：
@@ -402,7 +403,7 @@ CREATE TABLE `verify_code` (
 
 ### 5.4 打卡记录模块
 
-#### POST /capi/checkins
+#### POST /api/checkins
 发布打卡
 
 请求：
@@ -423,7 +424,7 @@ CREATE TABLE `verify_code` (
 3. 如果关联 goalId，更新 goal 的 streak 和 total_count
 4. 更新用户的 streak
 
-#### GET /capi/checkins?year=2026&month=6
+#### GET /api/checkins?year=2026&month=6
 获取月度打卡记录
 
 响应：
@@ -437,7 +438,7 @@ CREATE TABLE `verify_code` (
 }
 ```
 
-#### POST /capi/checkins/media
+#### POST /api/checkins/media
 上传打卡媒体文件（multipart/form-data）
 
 请求：`file` 字段
@@ -449,7 +450,7 @@ CREATE TABLE `verify_code` (
 
 ### 5.5 广场模块
 
-#### GET /capi/posts?page=1&size=10&topic=#每日晨读
+#### GET /api/posts?page=1&size=10&topic=#每日晨读
 获取动态列表（分页）
 
 响应：
@@ -477,7 +478,7 @@ CREATE TABLE `verify_code` (
 }
 ```
 
-#### POST /capi/posts/{id}/like
+#### POST /api/posts/{id}/like
 点赞/取消点赞（切换）
 
 响应：
