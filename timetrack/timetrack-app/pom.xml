@@ -17,6 +17,11 @@
             <groupId>com.ycl</groupId>
             <artifactId>timetrack-service</artifactId>
         </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
     </dependencies>
 
     <build>
