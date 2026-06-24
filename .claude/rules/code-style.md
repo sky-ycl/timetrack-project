@@ -336,18 +336,19 @@ throw new BusinessException(errorEnum.getErrorCode(),
 
 ### 7.1 URL 规范
 
-- 统一前缀：`/capi/`
-- 按业务域划分：`/capi/chat/`、`/capi/user/`、`/capi/room/`、`/capi/user/friend/`
-- 公开接口路径包含 `/public/`：`/capi/chat/public/msg/page`
+- **app 模块**统一前缀：`/api/`
+- **admin 模块**统一前缀：`/admin/`
+- 按业务域划分：`/api/chat/`、`/api/user/`、`/api/room/`、`/api/user/friend/`
+- 公开接口路径包含 `/public/`：`/api/chat/public/msg/page`
 
 ### 7.2 HTTP 方法
 
 | 方法 | 用途 | 示例 |
 |------|------|------|
-| `GET` | 查询（列表、分页、详情） | `GET /capi/chat/public/msg/page` |
-| `POST` | 创建操作 | `POST /capi/chat/msg` |
-| `PUT` | 更新操作 | `PUT /capi/user/name` |
-| `DELETE` | 删除操作 | `DELETE /capi/user/friend` |
+| `GET` | 查询（列表、分页、详情） | `GET /api/chat/public/msg/page` |
+| `POST` | 创建操作 | `POST /api/chat/msg` |
+| `PUT` | 更新操作 | `PUT /api/user/name` |
+| `DELETE` | 删除操作 | `DELETE /api/user/friend` |
 
 ### 7.3 响应格式
 
@@ -545,7 +546,7 @@ if (keys != null && keys.length > 0) {
 ```java
 @Api(tags = "XX接口")
 @RestController
-@RequestMapping("/capi/xxx")
+@RequestMapping("/api/xxx")  // app 模块用 /api/，admin 模块用 /admin/
 @Slf4j
 public class XxxController {
 

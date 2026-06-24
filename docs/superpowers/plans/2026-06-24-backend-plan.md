@@ -104,7 +104,7 @@ timetrack/
 - Create: `timetrack/timetrack-service/src/main/java/com/ycl/timetrack/service/common/Result.java`
 - Create: `timetrack/timetrack-service/src/main/java/com/ycl/timetrack/service/common/BaseEntity.java`
 - Create: `timetrack/timetrack-service/src/main/java/com/ycl/timetrack/service/common/ErrorCode.java`
-- Create: `timetrack/timetrack-service/src/main/java/com/ycl/timetrack/service/common/BusinessException.java`
+- Create: `timetrack/timetrack-service/src/main/java/com/ycl/timetrack/service/exception/BusinessException.java`
 
 **Interfaces:**
 - Produces: `Result<T>` with static methods `success()`, `success(data)`, `fail(code, msg)`, `fail(errorCode)`
@@ -294,7 +294,8 @@ timetrack/
 - [ ] **Step 4: 创建 Result.java**
 
 ```java
-package com.ycl.timetrack.service.common;
+// exception 包
+package com.ycl.timetrack.service.exception;
 
 import lombok.Data;
 
@@ -338,7 +339,8 @@ public class Result<T> {
 - [ ] **Step 5: 创建 BaseEntity.java**
 
 ```java
-package com.ycl.timetrack.service.common;
+// exception 包
+package com.ycl.timetrack.service.exception;
 
 import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
@@ -372,7 +374,8 @@ public class BaseEntity implements Serializable {
 - [ ] **Step 6: 创建 ErrorCode.java**
 
 ```java
-package com.ycl.timetrack.service.common;
+// exception 包
+package com.ycl.timetrack.service.exception;
 
 import lombok.Getter;
 
@@ -401,7 +404,8 @@ public enum ErrorCode {
 - [ ] **Step 7: 创建 BusinessException.java**
 
 ```java
-package com.ycl.timetrack.service.common;
+// exception 包
+package com.ycl.timetrack.service.exception;
 
 import lombok.Getter;
 
@@ -969,7 +973,7 @@ package com.ycl.timetrack.service.service.impl;
 
 import cn.dev33.satoken.stp.StpUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.ycl.timetrack.service.common.BusinessException;
+import com.ycl.timetrack.service.exception.BusinessException;
 import com.ycl.timetrack.service.common.ErrorCode;
 import com.ycl.timetrack.service.dto.LoginDto;
 import com.ycl.timetrack.service.dto.SendCodeDto;
@@ -1218,7 +1222,7 @@ public interface UserService {
 ```java
 package com.ycl.timetrack.service.service.impl;
 
-import com.ycl.timetrack.service.common.BusinessException;
+import com.ycl.timetrack.service.exception.BusinessException;
 import com.ycl.timetrack.service.common.ErrorCode;
 import com.ycl.timetrack.service.dto.UserProfileUpdateDto;
 import com.ycl.timetrack.service.entity.User;
@@ -1452,7 +1456,7 @@ package com.ycl.timetrack.service.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.ycl.timetrack.service.common.BusinessException;
+import com.ycl.timetrack.service.exception.BusinessException;
 import com.ycl.timetrack.service.common.ErrorCode;
 import com.ycl.timetrack.service.dto.GoalCreateDto;
 import com.ycl.timetrack.service.dto.GoalUpdateDto;
@@ -1676,7 +1680,7 @@ package com.ycl.timetrack.service.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.ycl.timetrack.service.common.BusinessException;
+import com.ycl.timetrack.service.exception.BusinessException;
 import com.ycl.timetrack.service.common.ErrorCode;
 import com.ycl.timetrack.service.dto.CheckinCreateDto;
 import com.ycl.timetrack.service.entity.CheckinRecord;
@@ -2068,7 +2072,8 @@ git add -A && git commit -m "feat: 广场模块 — 动态分页列表、点赞/
 - [ ] **Step 1: 创建 GlobalExceptionHandler.java**
 
 ```java
-package com.ycl.timetrack.service.common;
+// exception 包
+package com.ycl.timetrack.service.exception;
 
 import cn.dev33.satoken.exception.NotLoginException;
 import lombok.extern.slf4j.Slf4j;

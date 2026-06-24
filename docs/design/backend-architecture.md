@@ -44,7 +44,8 @@ timetrack/
         ├── common/            # 公共类
         │   ├── Result.java    # 统一响应
         │   ├── BaseEntity.java
-        │   ├── ErrorCode.java
+        │   └── ErrorCode.java
+        ├── exception/         # 异常类
         │   └── BusinessException.java
         └── utils/             # 工具类
             ├── MinioUtils.java

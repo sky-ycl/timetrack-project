@@ -19,7 +19,8 @@ com.ycl.timetrack.service.service   # Service 接口
 com.ycl.timetrack.service.service.impl  # Service 实现
 com.ycl.timetrack.service.dto       # DTO
 com.ycl.timetrack.service.config    # 配置类
-com.ycl.timetrack.service.common    # 公共类（Result, BaseEntity, ErrorCode, BusinessException）
+com.ycl.timetrack.service.common    # 公共类（Result, BaseEntity, ErrorCode）
+com.ycl.timetrack.service.exception # 异常类（BusinessException 及后续其他异常）
 com.ycl.timetrack.service.utils     # 工具类
 ```
 
@@ -36,7 +37,8 @@ com.ycl.timetrack.service.utils     # 工具类
 - @Transactional 标注在需要事务的方法上
 
 ## Controller 规范
-- @RestController + @RequestMapping("/capi/xxx")
+- @RestController + @RequestMapping("/api/xxx")（app 模块）
+- @RestController + @RequestMapping("/admin/xxx")（admin 模块）
 - 需登录接口用 @SaCheckLogin
 - 返回 Result<T>（Result.success / Result.fail）
 
@@ -47,6 +49,7 @@ com.ycl.timetrack.service.utils     # 工具类
 - 逻辑删除字段：deleted（0未删除 1已删除）
 
 ## 接口规范
-- 路径前缀：/capi/
+- app 路径前缀：/api/
+- admin 路径前缀：/admin/
 - GET 查询，POST 创建/操作，PUT 更新，DELETE 删除
 - 统一响应：{ "code": 200, "message": "success", "data": {} }
