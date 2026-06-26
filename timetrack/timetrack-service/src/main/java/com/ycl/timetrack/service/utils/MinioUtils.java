@@ -8,6 +8,11 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.multipart.MultipartFile;
 import java.util.UUID;
 
+/**
+ * Description: MinIO 文件上传工具类
+ * Author: ycl
+ * Date: 2026-06-25
+ */
 @Slf4j
 @Component
 @RequiredArgsConstructor
@@ -16,11 +21,18 @@ public class MinioUtils {
     private final MinioClient minioClient;
     private final MinioConfig minioConfig;
 
+    /**
+     * 上传文件到 MinIO
+     *
+     * @param file      上传的文件
+     * @param directory 存储目录（如 avatar / checkin）
+     * @return 文件完整URL
+     */
     public String uploadFile(MultipartFile file, String directory) {
         try {
             String objectName = directory + "/" + UUID.randomUUID() + getExtension(file.getOriginalFilename());
 
-            // 确保 bucket 存在
+            // 确保存储桶存在
             boolean exists = minioClient.bucketExists(
                     BucketExistsArgs.builder().bucket(minioConfig.getBucketName()).build()
             );
@@ -30,6 +42,7 @@ public class MinioUtils {
                 );
             }
 
+            // 上传文件
             minioClient.putObject(
                     PutObjectArgs.builder()
                             .bucket(minioConfig.getBucketName())
@@ -46,6 +59,9 @@ public class MinioUtils {
         }
     }
 
+    /**
+     * 获取文件扩展名
+     */
     private String getExtension(String filename) {
         if (filename == null) return "";
         int dot = filename.lastIndexOf('.');

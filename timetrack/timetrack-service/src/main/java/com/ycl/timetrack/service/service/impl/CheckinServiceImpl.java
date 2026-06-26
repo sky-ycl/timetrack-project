@@ -21,6 +21,11 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 import java.util.List;
 
+/**
+ * Description: 打卡服务实现
+ * Author: ycl
+ * Date: 2026-06-25
+ */
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -33,9 +38,17 @@ public class CheckinServiceImpl implements CheckinService {
     private final MinioUtils minioUtils;
     private final ObjectMapper objectMapper;
 
+    /**
+     * 发布打卡（事务）
+     * 1. 创建打卡记录
+     * 2. 如果公开，自动同步广场动态
+     * 3. 如果关联目标，更新目标打卡数据
+     * 4. 更新用户连续打卡天数
+     */
     @Override
     @Transactional
     public CheckinRecord publish(Long userId, CheckinCreateDto dto) {
+        // 构建打卡记录
         CheckinRecord record = CheckinRecord.builder()
                 .userId(userId)
                 .goalId(dto.getGoalId())
@@ -46,12 +59,13 @@ public class CheckinServiceImpl implements CheckinService {
                 .tags(toJson(dto.getTags()))
                 .build();
         checkinRecordMapper.insert(record);
+        log.info("打卡记录创建 recordId:{}", record.getCheckinRecordId());
 
-        // 同步广场
+        // 同步广场动态
         if (record.getIsPublic() == 1) {
             Post post = Post.builder()
                     .userId(userId)
-                    .checkinId(record.getId())
+                    .checkinId(record.getCheckinRecordId())
                     .content(dto.getContent())
                     .image(dto.getImages() != null && !dto.getImages().isEmpty() ? dto.getImages().get(0) : null)
                     .tags(toJson(dto.getTags()))
@@ -61,7 +75,7 @@ public class CheckinServiceImpl implements CheckinService {
             postMapper.insert(post);
         }
 
-        // 更新目标打卡
+        // 更新目标打卡数据
         if (dto.getGoalId() != null) {
             Goal goal = goalMapper.selectById(dto.getGoalId());
             if (goal != null && goal.getUserId().equals(userId)) {
@@ -71,7 +85,7 @@ public class CheckinServiceImpl implements CheckinService {
             }
         }
 
-        // 更新用户连续打卡
+        // 更新用户连续打卡天数
         User user = userMapper.selectById(userId);
         if (user != null) {
             user.setStreak(user.getStreak() + 1);
@@ -84,6 +98,10 @@ public class CheckinServiceImpl implements CheckinService {
         return record;
     }
 
+    /**
+     * 获取月度打卡记录
+     * 按年月筛选，使用 DATE_FORMAT 格式化 create_time
+     */
     @Override
     public List<CheckinRecord> getMonthly(Long userId, Integer year, Integer month) {
         String prefix = String.format("%d-%02d", year, month);
@@ -95,11 +113,17 @@ public class CheckinServiceImpl implements CheckinService {
         );
     }
 
+    /**
+     * 上传打卡媒体文件到 MinIO
+     */
     @Override
     public String uploadMedia(Long userId, MultipartFile file) {
         return minioUtils.uploadFile(file, "checkin");
     }
 
+    /**
+     * 对象转JSON字符串，序列化失败返回null
+     */
     private String toJson(Object obj) {
         if (obj == null) return null;
         try {

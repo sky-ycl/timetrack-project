@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useUserStore } from '@/stores/user'
+import { sendCode } from '@/services/userService'
 
 const userStore = useUserStore()
 const email = ref('')
@@ -9,14 +10,22 @@ const agreed = ref(false)
 const counting = ref(false)
 const countdown = ref(0)
 
-function getCode() {
+async function getCode() {
   if (!email.value) {
     uni.showToast({ title: '请输入邮箱', icon: 'none' })
     return
   }
   counting.value = true
   countdown.value = 60
-  uni.showToast({ title: '验证码已发送', icon: 'success' })
+  try {
+    await sendCode(email.value)
+    uni.showToast({ title: '验证码已发送', icon: 'success' })
+  } catch {
+    uni.showToast({ title: '发送失败，请稍后重试', icon: 'none' })
+    counting.value = false
+    countdown.value = 0
+    return
+  }
   const timer = setInterval(() => {
     countdown.value--
     if (countdown.value <= 0) {
@@ -119,8 +128,8 @@ function handleWechatLogin() {
 
     <!-- Agreement -->
     <view class="mt-xl flex items-center gap-xs">
-      <wd-icon :name="agreed ? 'check' : ''" size="16px" @click="agreed = !agreed" />
-      <text class="text-label-sm text-text-muted">
+      <wd-checkbox v-model="agreed" shape="square" />
+      <text class="text-label-sm text-text-muted" @click="agreed = !agreed">
         我已阅读并同意
         <text class="text-primary">《用户协议》</text>与<text class="text-primary">《隐私政策》</text>
       </text>

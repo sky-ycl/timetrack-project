@@ -15,6 +15,11 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import java.util.*;
 
+/**
+ * Description: 广场动态服务实现
+ * Author: ycl
+ * Date: 2026-06-25
+ */
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -24,23 +29,30 @@ public class PostServiceImpl implements PostService {
     private final PostLikeMapper postLikeMapper;
     private final UserMapper userMapper;
 
+    /**
+     * 分页查询动态列表
+     * 包含作者信息和当前用户是否已点赞
+     */
     @Override
     public Map<String, Object> page(Long userId, PostPageQuery query) {
         Page<Post> page = new Page<>(query.getPage(), query.getSize());
         LambdaQueryWrapper<Post> wrapper = new LambdaQueryWrapper<Post>()
                 .orderByDesc(Post::getCreateTime);
+
+        // 按话题筛选
         if (query.getTopic() != null && !query.getTopic().isEmpty()) {
             wrapper.like(Post::getTags, query.getTopic());
         }
 
         Page<Post> result = postMapper.selectPage(page, wrapper);
 
+        // 组装返回数据（包含作者信息和点赞状态）
         List<Map<String, Object>> list = new ArrayList<>();
         for (Post post : result.getRecords()) {
             Map<String, Object> item = new LinkedHashMap<>();
-            item.put("id", post.getId());
+            item.put("id", post.getPostId());
 
-            // 作者信息
+            // 查询作者信息
             User author = userMapper.selectById(post.getUserId());
             if (author != null) {
                 item.put("author", Map.of(
@@ -56,10 +68,10 @@ public class PostServiceImpl implements PostService {
             item.put("commentsCount", post.getCommentsCount());
             item.put("createTime", post.getCreateTime());
 
-            // 是否已点赞
+            // 判断当前用户是否已点赞
             long liked = postLikeMapper.selectCount(
                     new LambdaQueryWrapper<PostLike>()
-                            .eq(PostLike::getPostId, post.getId())
+                            .eq(PostLike::getPostId, post.getPostId())
                             .eq(PostLike::getUserId, userId)
             );
             item.put("hasLiked", liked > 0);
@@ -75,8 +87,13 @@ public class PostServiceImpl implements PostService {
         return data;
     }
 
+    /**
+     * 点赞/取消点赞（切换模式）
+     * 已赞则取消，未赞则点赞
+     */
     @Override
     public Map<String, Object> toggleLike(Long userId, Long postId) {
+        // 查询是否已点赞
         PostLike existing = postLikeMapper.selectOne(
                 new LambdaQueryWrapper<PostLike>()
                         .eq(PostLike::getPostId, postId)
@@ -90,10 +107,12 @@ public class PostServiceImpl implements PostService {
 
         boolean liked;
         if (existing != null) {
-            postLikeMapper.deleteById(existing.getId());
+            // 取消点赞
+            postLikeMapper.deleteById(existing.getPostLikeId());
             post.setLikesCount(Math.max(0, post.getLikesCount() - 1));
             liked = false;
         } else {
+            // 点赞
             PostLike like = PostLike.builder().postId(postId).userId(userId).build();
             postLikeMapper.insert(like);
             post.setLikesCount(post.getLikesCount() + 1);
