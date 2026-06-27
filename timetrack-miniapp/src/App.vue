@@ -4,8 +4,9 @@ import { useUserStore } from '@/stores/user'
 
 onLaunch(() => {
   const userStore = useUserStore()
-  if (!userStore.isLoggedIn) {
-    uni.reLaunch({ url: '/pages/login/index' })
+  // 已登录则跳转首页
+  if (userStore.isLoggedIn) {
+    uni.switchTab({ url: '/pages/home/index' })
   }
 })
 </script>

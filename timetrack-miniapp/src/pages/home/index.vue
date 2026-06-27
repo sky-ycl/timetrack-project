@@ -2,6 +2,7 @@
 import { onMounted } from 'vue'
 import { useHomeDashboard } from '@/composables/useHomeDashboard'
 import { useGoalStore } from '@/stores/goal'
+import { useUserStore } from '@/stores/user'
 import WelcomeHeader from '@/components/home/WelcomeHeader.vue'
 import CalendarView from '@/components/home/CalendarView.vue'
 import StatsGrid from '@/components/home/StatsGrid.vue'
@@ -10,8 +11,14 @@ import AppTabbar from '@/components/layout/AppTabbar.vue'
 
 const { user, todayTasks, calendarRecords, fetchAll } = useHomeDashboard()
 const goalStore = useGoalStore()
+const userStore = useUserStore()
 
-onMounted(() => fetchAll())
+onMounted(() => {
+  // 未登录时不请求数据，由 api/index.ts 的 401 处理跳转登录页
+  if (userStore.isLoggedIn) {
+    fetchAll()
+  }
+})
 
 function onCheckin(goalId: string) {
   goalStore.checkin(goalId)

@@ -29,12 +29,26 @@ export async function request<T>(config: RequestConfig): Promise<T> {
     })
 
     if (res.statusCode !== 200) {
+      // 401 未登录 → 跳转登录页
+      if (res.statusCode === 401) {
+        storage.remove('token')
+        storage.remove('user')
+        uni.reLaunch({ url: '/pages/login/index' })
+        throw new Error('未登录')
+      }
       uni.showToast({ title: `请求失败 (${res.statusCode})`, icon: 'none' })
       throw new Error(`HTTP ${res.statusCode}`)
     }
 
     // 后端统一响应格式: { code: 200, message: "success", data: {} }
     const body = res.data as { code: number; data: T; message: string }
+    if (body.code === 401) {
+      // 业务层返回 401
+      storage.remove('token')
+      storage.remove('user')
+      uni.reLaunch({ url: '/pages/login/index' })
+      throw new Error('未登录')
+    }
     if (body.code !== 200) {
       uni.showToast({ title: body.message || '请求失败', icon: 'none' })
       throw new Error(body.message)
